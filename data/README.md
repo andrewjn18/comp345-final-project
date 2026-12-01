@@ -1,4 +1,8 @@
-# Sample Data
+# Campus Housing & Maintenance - Sample Data
+
+TODO: Create your own synthetic housing and maintenance data after defining the
+schema. Decide how it will support the scenario's business rules and report
+topics listed in `../README.md`.
 
 Put optional CSV seed files or a data-generation script in this directory.
 If all sample data is in `sql/02_seed.sql`, no CSV files are needed.

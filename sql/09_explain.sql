@@ -1,4 +1,7 @@
 -- 09_explain.sql: extra helper template used by scripts/explain.sh.
+-- Scenario: Campus Housing & Maintenance.
+-- TODO: Select three queries from your team's implemented housing/maintenance
+-- workload. Query selections, SQL, index choices, and measurements remain TODO.
 -- TODO: Choose three SELECT queries from 07_queries.sql and paste the exact SQL.
 -- TODO: Establish a baseline by removing only optional tuning indexes, preserving
 -- indexes required by keys/constraints. Inspect current indexes before changing them.

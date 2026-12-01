@@ -1,4 +1,7 @@
 -- 06_indexes.sql: optional workload-driven tuning indexes.
+-- Scenario: Campus Housing & Maintenance.
+-- TODO: Choose index candidates after writing your housing/maintenance schema
+-- and workload queries. Column selections and index definitions remain TODO.
 -- TODO: For each index, name the query/use case, columns/order, and expected gain.
 -- TODO: Explain selectivity, storage cost, and insert/update/delete overhead.
 -- Primary/unique keys and foreign keys may already supply indexes; inspect those

@@ -1,4 +1,7 @@
 -- 02_seed.sql: realistic synthetic sample data.
+-- Scenario: Campus Housing & Maintenance.
+-- TODO: Create housing and maintenance sample data after your schema is defined.
+-- TODO: Decide what data your four scenario reports and business-rule tests need.
 -- TODO: Insert >= 100 total rows, with >= 50 rows in at least one table.
 -- TODO: Populate at least two bridge tables.
 -- TODO: Include edge cases that exercise business rules and reporting queries.

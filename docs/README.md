@@ -1,4 +1,6 @@
-# Documentation deliverables
+# Campus Housing & Maintenance - Documentation Deliverables
+
+Use the team's scenario brief in `../README.md` when completing these documents.
 
 1. Complete `design_rationale.md` as your design develops. Export a final
    `design_rationale.pdf` of 3-6 pages for submission.
@@ -9,5 +11,6 @@
 3. Record real query plans and baseline/tuned measurements in `performance.md`.
    Summarize the results in the design rationale and link supporting evidence.
 
-No ERD image or completed design report has been generated: the scenario,
-entities, relationships, and business rules still need your team's decisions.
+No ERD image or completed design report has been generated. The entities,
+relationships, and precise business-rule definitions still need your team's
+decisions for the selected Campus Housing & Maintenance scenario.

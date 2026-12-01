@@ -1,6 +1,11 @@
-# Performance Evidence
+# Campus Housing & Maintenance - Performance Evidence
 
 **Status:** template. No measurements have been collected.
+
+TODO: Choose three queries from your team's implemented housing and maintenance
+workload. The scenario's report topics are occupancy by hall/term, average time
+to close, RAs on duty schedule, and rooms with repeated issues. The query choices,
+index choices, and all measurements remain for your team to supply.
 
 ## Environment and method
 

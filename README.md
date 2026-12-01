@@ -1,20 +1,42 @@
-# COMP 345 Final Project
+# Campus Housing & Maintenance - COMP 345 Final Project
 
-**Status: starter scaffold.** Choose a scenario and replace the `TODO` sections
+**Status: starter scaffold.** Replace the `TODO` sections for the selected scenario
 with your team's work. The SQL files currently print honest status messages;
 they do not implement a database application or satisfy the final rubric yet.
 
 ## Project overview
 
-- **Project title:** TODO
-- **Scenario:** TODO (campus housing, clinic appointments, event ticketing,
-  inventory/fulfillment, or an instructor-approved alternative)
-- **Purpose and scope:** TODO
+- **Project title:** Campus Housing & Maintenance
+- **Scenario:** Campus Housing & Maintenance
+- **Purpose and scope:** TODO - define your team's scope using the brief below.
 - **DBMS:** MySQL 8.4 for this starter
 - **Database name:** `comp345_final_project`
 
 The assignment also accepts PostgreSQL. If your team chooses it, adapt the SQL,
 client commands, and scripts together before implementation.
+
+## Scenario brief supplied by the team
+
+Manage residence halls, rooms, students, assignments, RAs, maintenance requests,
+work orders, vendors, and billing.
+
+Business rules to define and implement:
+
+- Capacity limits.
+- Overlapping room assignments disallowed.
+- Work orders must reference valid rooms.
+- Vendor insurance expiry dates.
+
+Report topics to develop:
+
+- Occupancy by hall/term.
+- Average time to close.
+- RAs on duty schedule.
+- Rooms with repeated issues.
+
+TODO: Define the precise meaning, scope, and assumptions behind these items.
+The team will choose the entities, attributes, relationships, enforcement
+mechanisms, query definitions, and test cases.
 
 ## Team
 
@@ -130,7 +152,7 @@ and [login-path options](https://dev.mysql.com/doc/refman/8.4/en/option-file-opt
 
 ## Implementation checklist
 
-- [ ] Choose the scenario and document actors, scope, and business rules.
+- [ ] Document actors, scope, and business rules for Campus Housing & Maintenance.
 - [ ] Model 8-12 core entities, at least 3 many-to-one relationships, and at
   least 2 many-to-many relationships resolved with populated bridge tables.
 - [ ] Export `docs/erd.png` with keys, cardinality, participation, and assumptions.
@@ -170,5 +192,11 @@ The repository stores your source files; run the database locally with MySQL.
 - **Use:** Repository organization, starter SQL comments, setup scripts,
   documentation outlines, and GitHub upload guidance based on the supplied
   COMP 345 final-project instructions.
+- **Follow-up prompt:** "Oh, for this project, I am doing the following, if it
+  helps to make the placeholders a little more specifc, if that makes sense:"
+  followed by the Campus Housing & Maintenance brief reproduced above.
+- **Scope clarification:** "You're not completing anything for us, correct?"
+- **Follow-up use:** Scenario-specific headings and TODO prompts only. The team
+  remains responsible for all project design and implementation work.
 - **Team verification:** TODO. Review generated files, implement the project,
   and verify all results before submission. Keep recording later tools/prompts.
