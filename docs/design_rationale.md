@@ -6,7 +6,7 @@
 
 ## 1. Requirements and scope
 
-TODO: The Campus Housing and Maintenance Management System is designed to help a university manage student housing and maintenance operations. The database will store information about residence halls, rooms, students, housing assignments, residents assistants (RAs), maintenance requests, work orders, vendors, and billing. The main users of this system are students, housing staff, RAs, and maintenance staff. Students will be assigned rooms and will have the ability to submit maintenance requests. Housing staff manage room assignments and occupancy. RAs will have duty schedules and maintenance staff will have tasks, repair requests, and work orders. Outside vendors may be assigned to perform work orders.
+The Campus Housing and Maintenance Management System is designed to help a university manage student housing and maintenance operations. The database will store information about residence halls, rooms, students, housing assignments, residents assistants (RAs), maintenance requests, work orders, vendors, and billing. The main users of this system are students, housing staff, RAs, and maintenance staff. Students will be assigned rooms and will have the ability to submit maintenance requests. Housing staff manage room assignments and occupancy. RAs will have duty schedules and maintenance staff will have tasks, repair requests, and work orders. Outside vendors may be assigned to perform work orders.
 
 This system will support activities such as assigning students to rooms, tracking available housing, recording maintenance problems, scheduling RAs, assigning work orders to vendors, and recording housing charges.
 
