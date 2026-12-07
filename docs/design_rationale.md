@@ -41,18 +41,18 @@ Discuss weak entities if the model uses them.
 
 | Entity | Meaning | Candidate keys | Important attributes |
 | --- | --- | --- | --- |
-| ResidenceHall | TODO | TODO | TODO |
-| Room | TODO | TODO | TODO |
-| Student | TODO | TODO | TODO |
-| Term | TODO | TODO | TODO |
-| HousingAssignment | TODO | TODO | TODO |
-| ResidenceAssistant | TODO | TODO | TODO |
-| RADuty | TODO | TODO | TODO |
-| MaintenanceRequest | TODO | TODO | TODO |
-| WorkOrder | TODO | TODO | TODO |
-| Vendor | TODO | TODO | TODO |
-| WorkOrderVendor | TODO | TODO | TODO |
-| Billing | TODO | TODO | TODO |
+| ResidenceHall | Stores information about campus residence halls | hall_id, hall_name | TODO |
+| Room | Stores individual rooms within residence halls | room_id (hall_id, room_number) | TODO |
+| Student | Stores information about students living on campus | student_id, email | TODO |
+| Term | Stores university housing terms | term_id, term_name | TODO |
+| HousingAssignment | Records students assigned to rooms during specific periods | assignment_id | TODO |
+| ResidenceAssistant | Identifies students who serve as RAs | student_id | TODO |
+| RADuty | Records when and where RAs are scheduled to work | duty_id | TODO |
+| MaintenanceRequest | Stores maintenance problems reported for rooms | request_id | TODO |
+| WorkOrder | Tracks repair jobs created for maintenance requests | work_order_id | TODO |
+| Vendor | Stores information about outside maintenance companies | vendor_id | TODO |
+| WorkOrderVendor | Records vendors assigned to work orders | (work_order_id, vendor_id) | TODO |
+| Billing | Records housing charges associated with student assignments | billing_id | TODO |
 
 | Relationship | Cardinality | Optionality | Bridge table, if applicable |
 | --- | --- | --- | --- |
