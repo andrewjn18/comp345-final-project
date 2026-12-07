@@ -41,18 +41,18 @@ Discuss weak entities if the model uses them.
 
 | Entity | Meaning | Candidate keys | Important attributes |
 | --- | --- | --- | --- |
-| ResidenceHall | Stores information about campus residence halls | hall_id, hall_name | TODO |
-| Room | Stores individual rooms within residence halls | room_id (hall_id, room_number) | TODO |
-| Student | Stores information about students living on campus | student_id, email | TODO |
-| Term | Stores university housing terms | term_id, term_name | TODO |
-| HousingAssignment | Records students assigned to rooms during specific periods | assignment_id | TODO |
-| ResidenceAssistant | Identifies students who serve as RAs | student_id | TODO |
-| RADuty | Records when and where RAs are scheduled to work | duty_id | TODO |
-| MaintenanceRequest | Stores maintenance problems reported for rooms | request_id | TODO |
-| WorkOrder | Tracks repair jobs created for maintenance requests | work_order_id | TODO |
-| Vendor | Stores information about outside maintenance companies | vendor_id | TODO |
-| WorkOrderVendor | Records vendors assigned to work orders | (work_order_id, vendor_id) | TODO |
-| Billing | Records housing charges associated with student assignments | billing_id | TODO |
+| ResidenceHall | Stores information about campus residence halls | hall_id, hall_name | hall_id, hall_name, location |
+| Room | Stores individual rooms within residence halls | room_id (hall_id, room_number) | room_id, hall_id, room_number, floor, capacity |
+| Student | Stores information about students living on campus | student_id, email | student_id, first_name, last_name, email |
+| Term | Stores university housing terms | term_id, term_name | term_id, term_name, start_date, end_date |
+| HousingAssignment | Records students assigned to rooms during specific periods | assignment_id | assignment_id, student_id, room_id, term_id, move_in_date, move_out_date |
+| ResidenceAssistant | Identifies students who serve as RAs | student_id | student_id, start_date, end_date |
+| RADuty | Records when and where RAs are scheduled to work | duty_id | duty_id, student_id, hall_id, duty_start, duty_end |
+| MaintenanceRequest | Stores maintenance problems reported for rooms | request_id | request_id, room_id, student_id, issue_description, reported_at, status |
+| WorkOrder | Tracks repair jobs created for maintenance requests | work_order_id | work_order_id, request_id, room_id, opened_at, closed_at, status |
+| Vendor | Stores information about outside maintenance companies | vendor_id | vendor_id, vendor_name, contact_email, insurance_expiry_date |
+| WorkOrderVendor | Records vendors assigned to work orders | (work_order_id, vendor_id) | work_order_id, vendor_id, assigned_date |
+| Billing | Records housing charges associated with student assignments | billing_id | billing_id, assignment_id, amount, charge_date, status |
 
 | Relationship | Cardinality | Optionality | Bridge table, if applicable |
 | --- | --- | --- | --- |
