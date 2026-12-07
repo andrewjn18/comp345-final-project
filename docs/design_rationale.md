@@ -41,7 +41,18 @@ Discuss weak entities if the model uses them.
 
 | Entity | Meaning | Candidate keys | Important attributes |
 | --- | --- | --- | --- |
-| TODO | TODO | TODO | TODO |
+| ResidenceHall | TODO | TODO | TODO |
+| Room | TODO | TODO | TODO |
+| Student | TODO | TODO | TODO |
+| Term | TODO | TODO | TODO |
+| HousingAssignment | TODO | TODO | TODO |
+| ResidenceAssistant | TODO | TODO | TODO |
+| RADuty | TODO | TODO | TODO |
+| MaintenanceRequest | TODO | TODO | TODO |
+| WorkOrder | TODO | TODO | TODO |
+| Vendor | TODO | TODO | TODO |
+| WorkOrderVendor | TODO | TODO | TODO |
+| Billing | TODO | TODO | TODO |
 
 | Relationship | Cardinality | Optionality | Bridge table, if applicable |
 | --- | --- | --- | --- |
