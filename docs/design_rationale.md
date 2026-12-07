@@ -1,23 +1,31 @@
 # Design Rationale - Campus Housing & Maintenance
 
 **Status:** outline only. Develop this into the required 3-6 page document.
-**Team:** TODO
+**Team:** Andrew Nuha and Jason Cavazos
 **DBMS and version:** TODO
 
 ## 1. Requirements and scope
 
-TODO: Describe the actors, events, and tasks supported by your Campus Housing &
-Maintenance system. State what is outside the scope and list assumptions.
+TODO: The Campus Housing and Maintenance Management System is designed to help a university manage student housing and maintenance operations. The database will store information about residence halls, rooms, students, housing assignments, residents assistants (RAs), maintenance requests, work orders, vendors, and billing. The main users of this system are students, housing staff, RAs, and maintenance staff. Students will be assigned rooms and will have the ability to submit maintenance requests. Housing staff manage room assignments and occupancy. RAs will have duty schedules and maintenance staff will have tasks, repair requests, and work orders. Outside vendors may be assigned to perform work orders.
+
+This system will support activities such as assigning students to rooms, tracking available housing, recording maintenance problems, scheduling RAs, assigning work orders to vendors, and recording housing charges.
+
+Assumptions and Limitations:
+- Each room belongs to one residence hall
+- Rooms can house multiple students but cannot exceed its capacity
+- Students cannot be assigned two different rooms across overlapping dates
+- Maintenance requests are associated with a specific room
+- The system records billing information but does not process actual payments
 
 The rule labels below come from the supplied scenario brief. Your team must
 define their precise meaning, examples, and enforcement.
 
 | Rule ID | Business rule | Example | Database enforcement |
 | --- | --- | --- | --- |
-| BR-01 | Capacity limits | TODO | TODO |
-| BR-02 | Overlapping room assignments disallowed | TODO | TODO |
-| BR-03 | Work orders must reference valid rooms | TODO | TODO |
-| BR-04 | Vendor insurance expiry dates | TODO | TODO |
+| BR-01 | Capacity limits | A room with a capacity of 2 cannot have 3 students assigned during the same period | CHECK restraint for positive capacity; trigger for occupancy limits |
+| BR-02 | Overlapping room assignments disallowed | A student cannot be assigned to Room 101 and Room 205 during overlapping dates | Trigger checks assignment dates before inserting or updating |
+| BR-03 | Work orders must reference valid rooms | A maintenance work order cannot be created for a room that does not exist | Foreign key restraint |
+| BR-04 | Vendor insurance expiry dates | A vendor cannot be assigned to a repait if their insurance expired before the assignment date | Trigger checks vendor insurance expiration when assigning work. |
 
 ## 2. Conceptual model and ERD
 
