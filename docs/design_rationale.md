@@ -49,13 +49,25 @@ Discuss weak entities if the model uses them.
 | ResidenceAssistant | Identifies students who serve as RAs | student_id | student_id, start_date, end_date |
 | RADuty | Records when and where RAs are scheduled to work | duty_id | duty_id, student_id, hall_id, duty_start, duty_end |
 | MaintenanceRequest | Stores maintenance problems reported for rooms | request_id | request_id, room_id, student_id, issue_description, reported_at, status |
-| WorkOrder | Tracks repair jobs created for maintenance requests | work_order_id | work_order_id, request_id, room_id, opened_at, closed_at, status |
+| WorkOrder | Tracks repair jobs created for maintenance requests | work_order_id | work_order_id, request_id, opened_at, closed_at, status |
 | Vendor | Stores information about outside maintenance companies | vendor_id | vendor_id, vendor_name, contact_email, insurance_expiry_date |
 | WorkOrderVendor | Records vendors assigned to work orders | (work_order_id, vendor_id) | work_order_id, vendor_id, assigned_date |
 | Billing | Records housing charges associated with student assignments | billing_id | billing_id, assignment_id, amount, charge_date, status |
 
 | Relationship | Cardinality | Optionality | Bridge table, if applicable |
 | --- | --- | --- | --- |
+| ResidenceHall -> Room | 1:N | A hall can have zero or many rooms; each room belongs to one hall | None |
+| TODO | TODO | TODO | TODO |
+| TODO | TODO | TODO | TODO |
+| TODO | TODO | TODO | TODO |
+| TODO | TODO | TODO | TODO |
+| TODO | TODO | TODO | TODO |
+| TODO | TODO | TODO | TODO |
+| TODO | TODO | TODO | TODO |
+| TODO | TODO | TODO | TODO |
+| TODO | TODO | TODO | TODO |
+| TODO | TODO | TODO | TODO |
+| TODO | TODO | TODO | TODO |
 | TODO | TODO | TODO | TODO |
 
 ## 3. Functional dependencies and normalization
