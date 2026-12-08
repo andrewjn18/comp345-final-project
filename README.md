@@ -186,16 +186,16 @@ The repository stores your source files; run the database locally with MySQL.
 ## Assistance
 
 - **Tool:** OpenAI Codex.
-- **Prompt 1:** "How can I make a github repository for this project?"
+- **Prompt 1:** "How can I make a GitHub repository for this project?"
 - **Prompt 2:** "Can you create the folder structure and starter files for this
-  project so I can upload them to GitHub?"
+  project, so I can upload them to GitHub?"
 - **Use:** Repository organization, starter SQL comments, setup scripts,
   documentation outlines, and GitHub upload guidance based on the supplied
   COMP 345 final-project instructions.
-- **Follow-up prompt:** "Oh, for this project, I am doing the following, if it
-  helps to make the placeholders a little more specifc, if that makes sense:"
+- **Follow-up prompt:** "For this project, I am doing the following, if it
+  helps to make the placeholders a little more specific:"
   followed by the Campus Housing & Maintenance brief reproduced above.
-- **Scope clarification:** "You're not completing anything for us, correct?"
+- **Scope clarification:** "Please ensure you are not completing anything on our behalf."
 - **Follow-up use:** Scenario-specific headings and TODO prompts only. The team
   remains responsible for all project design and implementation work.
 - **Team verification:** TODO. Review generated files, implement the project,
