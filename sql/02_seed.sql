@@ -16,5 +16,21 @@ INSERT INTO ResidenceHall (hall_id, hall_name, location) VALUES
     (2, 'Founders Hall', 'South Paseo');
 
 INSERT INTO Room (room_id, hall_id, room_number, floor, capacity) VALUES
-    (1001, 1, '101', 1, 2),
-    (1002, 2, '101', 1, 1);
+    (1001, 1, '242', 1, 2),
+    (1002, 2, '245', 1, 1);
+
+INSERT INTO Term (term_id, term_name, start_date, end_date) VALUES
+    (1, 'Fall 2026', '2026-08-30', '2026-12-19');
+
+INSERT INTO Student (student_id, first_name, last_name, email) VALUES
+    (1, 'Bubba', 'C.', 'bubbac@sandiego.edu'),
+    (2, 'Ralph', 'F.', 'ralphf@sandiego.edu');
+
+-- Both are returning students with their last final on December 18.
+-- Bubba moves to Founders on October 1. Ralph stays in Camino.
+INSERT INTO HousingAssignment (
+    assignment_id, student_id, room_id, term_id, move_in_date, move_out_date
+) VALUES
+    (1, 1, 1001, 1, '2026-08-30', '2026-10-01'),
+    (2, 1, 1002, 1, '2026-10-01', '2026-12-19'),
+    (3, 2, 1001, 1, '2026-08-30', '2026-12-19');

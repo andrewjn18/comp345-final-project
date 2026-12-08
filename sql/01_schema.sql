@@ -33,3 +33,31 @@ CREATE TABLE Room (
     FOREIGN KEY (hall_id) REFERENCES ResidenceHall(hall_id),
     CHECK (capacity > 0)
 );
+
+CREATE TABLE Student (
+    student_id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    email VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE Term (
+    term_id INT AUTO_INCREMENT PRIMARY KEY,
+    term_name VARCHAR(50) NOT NULL UNIQUE,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    CHECK (end_date > start_date)
+);
+
+CREATE TABLE HousingAssignment (
+    assignment_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    room_id INT NOT NULL,
+    term_id INT NOT NULL,
+    move_in_date DATE NOT NULL,
+    move_out_date DATE NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES Student(student_id),
+    FOREIGN KEY (room_id) REFERENCES Room(room_id),
+    FOREIGN KEY (term_id) REFERENCES Term(term_id),
+    CHECK (move_out_date > move_in_date)
+);

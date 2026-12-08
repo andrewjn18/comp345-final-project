@@ -1,16 +1,43 @@
 -- 07_queries.sql: at least ten representative application/analyst queries.
 -- Scenario: Campus Housing & Maintenance.
 -- Report topics from the supplied brief:
---   TODO: Occupancy by hall/term.
+--   Q01: Occupancy by hall/term.
 --   TODO: Average time to close.
 --   TODO: RAs on duty schedule.
 --   TODO: Rooms with repeated issues.
 -- Your team defines each report and decides how the ten queries below cover
--- these topics and the required SQL features. No report SQL is supplied here.
+-- these topics and the required SQL features.
 -- For each query, document its purpose, expected columns/result, and business use.
 -- Keep these workload demonstrations repeatable; prefer read-only SELECTs here.
 
--- Q01 TODO: Multi-table join involving at least three tables.
+-- Q01: Show housing staff the total, occupied, and available beds in each hall.
+-- Change the term name and date in report_day to choose another snapshot.
+WITH report_day AS (
+    SELECT term_id, term_name, DATE('2026-10-01') AS as_of_date
+    FROM Term
+    WHERE term_name = 'Fall 2026'
+),
+room_occupancy AS (
+    SELECT d.term_name, d.as_of_date, h.hall_name, r.room_id,
+           COALESCE(r.capacity, 0) AS capacity,
+           COUNT(a.assignment_id) AS occupied_beds
+    FROM ResidenceHall AS h
+    LEFT JOIN Room AS r ON r.hall_id = h.hall_id
+    CROSS JOIN report_day AS d
+    LEFT JOIN HousingAssignment AS a
+        ON a.room_id = r.room_id
+       AND a.term_id = d.term_id
+       AND a.move_in_date <= d.as_of_date
+       AND a.move_out_date > d.as_of_date
+    GROUP BY d.term_name, d.as_of_date, h.hall_name, r.room_id, r.capacity
+)
+SELECT term_name, as_of_date, hall_name,
+       SUM(capacity) AS total_beds,
+       SUM(occupied_beds) AS occupied_beds,
+       SUM(capacity - occupied_beds) AS available_beds
+FROM room_occupancy
+GROUP BY term_name, as_of_date, hall_name
+ORDER BY hall_name;
 
 -- Q02 TODO: Aggregation with GROUP BY (and HAVING where meaningful).
 
@@ -29,5 +56,3 @@
 -- Q09 TODO: Date/range/status-based application lookup.
 
 -- Q10 TODO: Another housing or maintenance application/analyst query.
-
-SELECT 'TODO: implement at least ten workload queries in 07_queries.sql.' AS starter_status;
