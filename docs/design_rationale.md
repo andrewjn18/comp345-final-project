@@ -57,18 +57,25 @@ Discuss weak entities if the model uses them.
 | Relationship | Cardinality | Optionality | Bridge table, if applicable |
 | --- | --- | --- | --- |
 | ResidenceHall -> Room | 1:N | A hall can have zero or many rooms; each room belongs to one hall | None |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
+| Student -> HousingAssignment | 1:N | A student can have zero or many assignments; each assignment belongs to one student | HousingAssignment |
+| Room -> HousingAssignment | 1:N | A room can have zero or many assignments over time; each assignment references one room | HousingAssignment |
+| Term -> HousingAssignment | 1:N | A term can have zero or many assignments; each assignment belongs to one term | None |
+| Student -> ResidentAssistant | 1:0..1 | A student may or may not be an RA; each RA is one student | None |
+| ResidentAssistant -> RADuty | 1:N | An RA can have zero or many scheduled duties; each duty belongs to one RA | RADuty |
+| ResidenceHall -> RADuty | 1:N | A hall can have zero or many scheduled RA duties; each duty takes place at one hall | RADuty |
+| Room -> MaintenanceRequest | 1:N | A room can have zero or many maintenance requests; each request has one reporting student | None |
+| Student -> MaintenanceRequest | 1:N | A student can submit zero or many requests; each request has one reporting student | None |
+| MaintenanceRequest -> WorkOrder | 1:N | A request can have zero or many work orders; each work order belongs to one request | None |
+| WorkOrder -> WorkOrderVendor | 1:N | A work order can have zero or many vendor assignments; each assignment references one work order | WorkOrderVendor |
+| Vendor -> WorkOrderVendor | 1:N | A vendor can be assigned to zero or many work orders; each assignment references one vendor | WorkOrderVendor |
+| HousingAssignment -> Billing | 1:N | A housing assignment can have zero or many charges; each charge belongs to one assignment | None |
+
+Many to Many Relationships:
+Student and Room: A student can live in different rooms over time, and a room can house multiple students. The HousingAssignment table connects students and rooms while storing assignment date and terms.
+
+WorkOrder and Vendor: A work order can involve multiple vendors, and a vendor can be assigned to multiple work orders. The WorkOrderVendor table connects them.
+
+ResidentAssistant and ResidenceHall: Resident assistants can have duties in different halls, and halls can have multiple resident assistants scheduled. The RADuty table connects them and stores duty dates and times.
 
 ## 3. Functional dependencies and normalization
 
