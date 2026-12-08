@@ -6,7 +6,7 @@
 
 ## 1. Requirements and scope
 
-The Campus Housing and Maintenance Management System is designed to help a university manage student housing and maintenance operations. The database will store information about residence halls, rooms, students, housing assignments, residents assistants (RAs), maintenance requests, work orders, vendors, and billing. The main users of this system are students, housing staff, RAs, and maintenance staff. Students will be assigned rooms and will have the ability to submit maintenance requests. Housing staff manage room assignments and occupancy. RAs will have duty schedules and maintenance staff will have tasks, repair requests, and work orders. Outside vendors may be assigned to perform work orders.
+The Campus Housing and Maintenance Management System is designed to help a university manage student housing and maintenance operations. The database will store information about residence halls, rooms, students, housing assignments, resident assistants (RAs), maintenance requests, work orders, vendors, and billing. The main users of this system are students, housing staff, RAs, and maintenance staff. Students will be assigned rooms and will have the ability to submit maintenance requests. Housing staff manage room assignments and occupancy. RAs will have duty schedules and maintenance staff will have tasks, repair requests, and work orders. Outside vendors may be assigned to perform work orders.
 
 This system will support activities such as assigning students to rooms, tracking available housing, recording maintenance problems, scheduling RAs, assigning work orders to vendors, and recording housing charges.
 
@@ -22,10 +22,10 @@ define their precise meaning, examples, and enforcement.
 
 | Rule ID | Business rule | Example | Database enforcement |
 | --- | --- | --- | --- |
-| BR-01 | Capacity limits | A room with a capacity of 2 cannot have 3 students assigned during the same period | CHECK restraint for positive capacity; trigger for occupancy limits |
+| BR-01 | Capacity limits | A room with a capacity of 2 cannot have 3 students assigned during the same period | CHECK constraint for positive capacity; trigger for occupancy limits |
 | BR-02 | Overlapping room assignments disallowed | A student cannot be assigned to Room 101 and Room 205 during overlapping dates | Trigger checks assignment dates before inserting or updating |
-| BR-03 | Work orders must reference valid rooms | A maintenance work order cannot be created for a room that does not exist | Foreign key restraint |
-| BR-04 | Vendor insurance expiry dates | A vendor cannot be assigned to a repait if their insurance expired before the assignment date | Trigger checks vendor insurance expiration when assigning work. |
+| BR-03 | Work orders must reference valid rooms | A maintenance work order cannot be created for a room that does not exist | Foreign keys connect WorkOrder to MaintenanceRequest and MaintenanceRequest to Room |
+| BR-04 | Vendor insurance expiry dates | A vendor cannot be assigned to a repair if their insurance expired before the assignment date | Trigger checks vendor insurance expiration when assigning work. |
 
 ## 2. Conceptual model and ERD
 
@@ -42,11 +42,11 @@ Discuss weak entities if the model uses them.
 | Entity | Meaning | Candidate keys | Important attributes |
 | --- | --- | --- | --- |
 | ResidenceHall | Stores information about campus residence halls | hall_id, hall_name | hall_id, hall_name, location |
-| Room | Stores individual rooms within residence halls | room_id (hall_id, room_number) | room_id, hall_id, room_number, floor, capacity |
+| Room | Stores individual rooms within residence halls | room_id, (hall_id, room_number) | room_id, hall_id, room_number, floor, capacity |
 | Student | Stores information about students living on campus | student_id, email | student_id, first_name, last_name, email |
 | Term | Stores university housing terms | term_id, term_name | term_id, term_name, start_date, end_date |
 | HousingAssignment | Records students assigned to rooms during specific periods | assignment_id | assignment_id, student_id, room_id, term_id, move_in_date, move_out_date |
-| ResidenceAssistant | Identifies students who serve as RAs | student_id | student_id, start_date, end_date |
+| ResidentAssistant | Identifies students who serve as RAs | student_id | student_id, start_date, end_date |
 | RADuty | Records when and where RAs are scheduled to work | duty_id | duty_id, student_id, hall_id, duty_start, duty_end |
 | MaintenanceRequest | Stores maintenance problems reported for rooms | request_id | request_id, room_id, student_id, issue_description, reported_at, status |
 | WorkOrder | Tracks repair jobs created for maintenance requests | work_order_id | work_order_id, request_id, opened_at, closed_at, status |
@@ -63,7 +63,7 @@ Discuss weak entities if the model uses them.
 | Student -> ResidentAssistant | 1:0..1 | A student may or may not be an RA; each RA is one student | None |
 | ResidentAssistant -> RADuty | 1:N | An RA can have zero or many scheduled duties; each duty belongs to one RA | RADuty |
 | ResidenceHall -> RADuty | 1:N | A hall can have zero or many scheduled RA duties; each duty takes place at one hall | RADuty |
-| Room -> MaintenanceRequest | 1:N | A room can have zero or many maintenance requests; each request has one reporting student | None |
+| Room -> MaintenanceRequest | 1:N | A room can have zero or many maintenance requests; each maintenance request references one room | None |
 | Student -> MaintenanceRequest | 1:N | A student can submit zero or many requests; each request has one reporting student | None |
 | MaintenanceRequest -> WorkOrder | 1:N | A request can have zero or many work orders; each work order belongs to one request | None |
 | WorkOrder -> WorkOrderVendor | 1:N | A work order can have zero or many vendor assignments; each assignment references one work order | WorkOrderVendor |
