@@ -11,7 +11,7 @@
 -- Keep these workload demonstrations repeatable; prefer read-only SELECTs here.
 
 -- Q01: Show housing staff the total, occupied, and available beds in each hall.
--- Change the term name and date in report_day to choose another snapshot.
+-- Change the term name and date in report_day for another snapshot.
 WITH report_day AS (
     SELECT term_id, term_name, DATE('2026-10-01') AS as_of_date
     FROM Term

@@ -26,8 +26,6 @@ INSERT INTO Student (student_id, first_name, last_name, email) VALUES
     (1, 'Bubba', 'C.', 'bubbac@sandiego.edu'),
     (2, 'Ralph', 'F.', 'ralphf@sandiego.edu');
 
--- Both are returning students with their last final on December 18.
--- Bubba moves to Founders on October 1. Ralph stays in Camino.
 INSERT INTO HousingAssignment (
     assignment_id, student_id, room_id, term_id, move_in_date, move_out_date
 ) VALUES
