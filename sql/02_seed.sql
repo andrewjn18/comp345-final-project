@@ -11,4 +11,10 @@
 -- Seed values must still satisfy all business rules; triggers are not loaded yet.
 -- If using CSV, implement/document the loader; merely adding a CSV is not enough.
 
-SELECT 'TODO: add sample data in 02_seed.sql; no rows have been seeded.' AS starter_status;
+INSERT INTO ResidenceHall (hall_id, hall_name, location) VALUES
+    (1, 'Camino Hall', 'North Paseo'),
+    (2, 'Founders Hall', 'South Paseo');
+
+INSERT INTO Room (room_id, hall_id, room_number, floor, capacity) VALUES
+    (1001, 1, '101', 1, 2),
+    (1002, 2, '101', 1, 1);
