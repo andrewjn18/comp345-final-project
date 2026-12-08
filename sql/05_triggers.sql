@@ -2,11 +2,66 @@
 -- Scenario: Campus Housing & Maintenance.
 -- TODO: Review the capacity, assignment-overlap, valid-room, and vendor-insurance
 -- requirements. Decide which rules need triggers and which use other constraints.
--- TODO T1: Business rule, target table, event, timing, and expected error message.
--- TODO T2: Business rule, target table, event, timing, and expected error message.
+-- T1: Reject a new assignment that overlaps another stay for the same student.
+-- T2: Reject an edit that overlaps another stay for the proposed student.
 -- Handle UPDATE as well as INSERT where either can violate the business rule.
 -- Prefer declarative CHECK/FK/UNIQUE constraints where they express the rule.
 -- Use DROP TRIGGER IF EXISTS, DELIMITER blocks as needed, and restore DELIMITER ;.
 -- Add success and rejection examples to 08_transactions.sql.
 
-SELECT 'TODO: implement at least two business-rule triggers in 05_triggers.sql.' AS starter_status;
+DROP TRIGGER IF EXISTS housing_assignment_no_overlap_insert;
+
+DELIMITER //
+CREATE TRIGGER housing_assignment_no_overlap_insert
+BEFORE INSERT ON HousingAssignment
+FOR EACH ROW
+BEGIN
+    DECLARE locked_student_id INT;
+
+    SELECT student_id INTO locked_student_id
+    FROM Student
+    WHERE student_id = NEW.student_id
+    FOR UPDATE;
+
+    IF EXISTS (
+        SELECT 1
+        FROM HousingAssignment AS a
+        WHERE a.student_id = NEW.student_id
+          AND a.move_in_date < NEW.move_out_date
+          AND a.move_out_date > NEW.move_in_date
+        FOR SHARE
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Student already has an overlapping housing assignment';
+    END IF;
+END//
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS housing_assignment_no_overlap_update;
+
+DELIMITER //
+CREATE TRIGGER housing_assignment_no_overlap_update
+BEFORE UPDATE ON HousingAssignment
+FOR EACH ROW
+BEGIN
+    DECLARE locked_student_id INT;
+
+    SELECT student_id INTO locked_student_id
+    FROM Student
+    WHERE student_id = NEW.student_id
+    FOR UPDATE;
+
+    IF EXISTS (
+        SELECT 1
+        FROM HousingAssignment AS a
+        WHERE a.student_id = NEW.student_id
+          AND a.assignment_id <> OLD.assignment_id
+          AND a.move_in_date < NEW.move_out_date
+          AND a.move_out_date > NEW.move_in_date
+        FOR SHARE
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Student already has an overlapping housing assignment';
+    END IF;
+END//
+DELIMITER ;
