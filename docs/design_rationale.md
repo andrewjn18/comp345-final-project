@@ -29,7 +29,7 @@ define their precise meaning, examples, and enforcement.
 
 ## 2. Conceptual model and ERD
 
-TODO: Add the exported ERD as `erd.png` and link or embed it here after it exists.
+![Campus Housing & Maintenance ER Diagram](erd.png)
 
 TODO: Decide how your model represents the halls, rooms, students, assignments,
 RAs, maintenance requests, work orders, vendors, and billing in the brief.
@@ -71,6 +71,7 @@ Discuss weak entities if the model uses them.
 | HousingAssignment -> Billing | 1:N | A housing assignment can have zero or many charges; each charge belongs to one assignment | None |
 
 Many to Many Relationships:
+
 Student and Room: A student can live in different rooms over time, and a room can house multiple students. The HousingAssignment table connects students and rooms while storing assignment date and terms.
 
 WorkOrder and Vendor: A work order can involve multiple vendors, and a vendor can be assigned to multiple work orders. The WorkOrderVendor table connects them.
