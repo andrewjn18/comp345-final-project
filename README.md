@@ -1,9 +1,5 @@
 # Campus Housing & Maintenance - COMP 345 Final Project
 
-**Status: starter scaffold.** Replace the `TODO` sections for the selected scenario
-with your team's work. The SQL files currently print honest status messages;
-they do not implement a database application or satisfy the final rubric yet.
-
 ## Project overview
 
 - **Project title:** Campus Housing & Maintenance
@@ -76,10 +72,9 @@ The assignment calls for 2-4 students.
     └── README.md
 ```
 
-Add the actual `docs/erd.png` after designing your model. The design rationale is
-an editable Markdown outline; develop it into the required 3-6 page document and
-export `docs/design_rationale.pdf` for submission. No finished ERD or report is
-included in this starter. CSV files are optional when seed data uses SQL INSERTs.
+The current ERD export and the cardinalities for the implemented tables are in
+[the design rationale](docs/design_rationale.md). The final deliverable includes
+a 3–6 page PDF. The current seed data uses SQL INSERTs.
 
 ## Setup and run
 
@@ -113,10 +108,10 @@ existing data. The default is `comp345_final_project`; use a dedicated project
 database. Each load runs files `01_schema.sql` through `06_indexes.sql` in order.
 The scripts stop on SQL errors and can be invoked from another working directory.
 
-The starter load creates an empty database and prints a `TODO` message for each
-unfinished SQL file. The workload, transaction, and performance templates also
-print `TODO` messages. Successful execution currently verifies the setup only;
-it is not evidence that project requirements or tests have passed.
+With the supplied seed data, the October 1 occupancy report shows one occupied
+bed in Camino and one in Founders. Transaction Case 04 checks the capacity error
+and the absence of a rejected assignment before rolling back its test data.
+The views, tuning indexes, and performance measurements are still placeholders.
 
 ### Connection settings
 

@@ -12,6 +12,8 @@
 
 -- Q01: Show housing staff the total, occupied, and available beds in each hall.
 -- Change the term name and date in report_day for another snapshot.
+-- COUNT(a.assignment_id) gives an empty room zero occupants. Grouping by room
+-- first keeps a shared room's capacity from being added once per occupant.
 WITH report_day AS (
     SELECT term_id, term_name, DATE('2026-10-01') AS as_of_date
     FROM Term

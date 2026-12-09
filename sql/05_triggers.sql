@@ -2,8 +2,7 @@
 -- Scenario: Campus Housing & Maintenance.
 -- TODO: Review the capacity, assignment-overlap, valid-room, and vendor-insurance
 -- requirements. Decide which rules need triggers and which use other constraints.
--- T1: Reject a new assignment that overlaps another stay for the same student.
--- T2: Reject an edit that overlaps another stay for the proposed student.
+-- T1 and T2: Check nightly room capacity and student overlap on inserts and edits.
 -- Handle UPDATE as well as INSERT where either can violate the business rule.
 -- Prefer declarative CHECK/FK/UNIQUE constraints where they express the rule.
 -- Use DROP TRIGGER IF EXISTS, DELIMITER blocks as needed, and restore DELIMITER ;.
@@ -22,6 +21,8 @@ BEGIN
     FROM Student
     WHERE student_id = NEW.student_id
     FOR UPDATE;
+
+    CALL check_room_capacity(NEW.room_id, NEW.move_in_date, NEW.move_out_date, NULL);
 
     IF EXISTS (
         SELECT 1
@@ -50,6 +51,8 @@ BEGIN
     FROM Student
     WHERE student_id = NEW.student_id
     FOR UPDATE;
+
+    CALL check_room_capacity(NEW.room_id, NEW.move_in_date, NEW.move_out_date, OLD.assignment_id);
 
     IF EXISTS (
         SELECT 1

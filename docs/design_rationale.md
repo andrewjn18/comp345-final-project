@@ -1,8 +1,7 @@
 # Design Rationale - Campus Housing & Maintenance
 
-**Status:** outline only. Develop this into the required 3-6 page document.
 **Team:** Andrew Nuha and Jason Cavazos
-**DBMS and version:** TODO
+**DBMS and version:** MySQL 8.4
 
 ## 1. Requirements and scope
 
@@ -13,33 +12,40 @@ This system will support activities such as assigning students to rooms, trackin
 Assumptions and Limitations:
 - Each room belongs to one residence hall
 - Rooms can house multiple students but cannot exceed its capacity
-- Students cannot be assigned two different rooms across overlapping dates
+- A stay includes the move-in date and ends before the move-out date. A student can check out of one room and into another on the same day.
+- A student can have at most one assignment on any given night, including in the same room.
 - Maintenance requests are associated with a specific room
 - The system records billing information but does not process actual payments
 
-The rule labels below come from the supplied scenario brief. Your team must
-define their precise meaning, examples, and enforcement.
+The rule labels below come from the scenario brief.
 
 | Rule ID | Business rule | Example | Database enforcement |
 | --- | --- | --- | --- |
-| BR-01 | Capacity limits | A room with a capacity of 2 cannot have 3 students assigned during the same period | CHECK constraint for positive capacity; trigger for occupancy limits |
-| BR-02 | Overlapping room assignments disallowed | A student cannot be assigned to Room 101 and Room 205 during overlapping dates | Trigger checks assignment dates before inserting or updating |
-| BR-03 | Work orders must reference valid rooms | A maintenance work order cannot be created for a room that does not exist | Foreign keys connect WorkOrder to MaintenanceRequest and MaintenanceRequest to Room |
-| BR-04 | Vendor insurance expiry dates | A vendor cannot be assigned to a repair if their insurance expired before the assignment date | Trigger checks vendor insurance expiration when assigning work. |
+| BR-01 | Occupied beds cannot exceed a room's capacity on any night | Founders 245 is free September 30 and full October 1. A September 30 arrival can check out October 1. Extending the stay to October 2 would overbook the room. | A `CHECK` requires positive capacity. Both assignment triggers call `check_room_capacity`, which counts occupants on each night of the proposed stay. |
+| BR-02 | One active assignment per student | The October 1 move from Camino 242 to Founders 245 works because the first assignment ends when the second begins. | Both triggers check the student's dates across all rooms and terms. An edit excludes the assignment's original ID. |
+| BR-03 | Work orders must reference valid rooms | A maintenance work order cannot be created for a room that does not exist | Planned foreign keys connect WorkOrder to MaintenanceRequest and MaintenanceRequest to Room. |
+| BR-04 | Vendor insurance expiry dates | A vendor cannot be assigned to a repair if their insurance expired before the assignment date | A planned trigger checks the expiry date when assigning work. |
 
 ## 2. Conceptual model and ERD
 
 ![Campus Housing & Maintenance ER Diagram](erd.png)
 
-TODO: Decide how your model represents the halls, rooms, students, assignments,
-RAs, maintenance requests, work orders, vendors, and billing in the brief.
+The Workbench export shows the full planned model. Its many-side marks for the four relationships below show a minimum of one child. The implemented housing schema allows zero children. For example, a hall can be entered before its first room, and an empty room can appear in the occupancy report. These are the cardinalities to use when the model is next exported.
+
+```mermaid
+erDiagram
+    ResidenceHall ||..o{ Room : contains
+    Student ||..o{ HousingAssignment : receives
+    Room ||..o{ HousingAssignment : hosts
+    Term ||..o{ HousingAssignment : includes
+```
 
 Explain the 8-12 core entities, their attributes, and the chosen identifiers.
 Document at least 3 many-to-one and 2 many-to-many relationships, including
 cardinality, optionality, and the bridge tables that resolve M:N relationships.
 Discuss weak entities if the model uses them.
 
-| Entity | Meaning | Candidate keys | Important attributes |
+| Entity | Meaning | Declared or planned candidate keys | Important attributes |
 | --- | --- | --- | --- |
 | ResidenceHall | Stores information about campus residence halls | hall_id, hall_name | hall_id, hall_name, location |
 | Room | Stores individual rooms within residence halls | room_id, (hall_id, room_number) | room_id, hall_id, room_number, floor, capacity |
@@ -80,14 +86,17 @@ ResidentAssistant and ResidenceHall: Resident assistants can have duties in diff
 
 ## 3. Functional dependencies and normalization
 
-For each relation, identify candidate keys and functional dependencies. Explain
-the steps to 3NF or BCNF, the insertion/update/deletion anomalies avoided, and
-why each decomposition preserves the intended data. Justify any deliberate
-denormalization.
+The five implemented tables have the functional dependencies below. Under the documented business rules, every determinant of a nontrivial dependency is a superkey.
 
-| Relation | Functional dependencies | Normal form | Reasoning |
-| --- | --- | --- | --- |
-| TODO | TODO | TODO | TODO |
+| Relation | Determinant | Attributes it determines |
+| --- | --- | --- |
+| ResidenceHall | `hall_id` or `hall_name` | The other key and `location` |
+| Room | `room_id` or the pair `(hall_id, room_number)` | The other key, `floor`, and `capacity` |
+| Student | `student_id` or `email` | The other key, `first_name`, and `last_name` |
+| Term | `term_id` or `term_name` | The other key, `start_date`, and `end_date` |
+| HousingAssignment | `assignment_id` | `student_id`, `room_id`, `term_id`, `move_in_date`, and `move_out_date` |
+
+A room number can repeat in another hall. Storing the hall name in every room would make a hall rename a multirow update. Storing it once in `ResidenceHall` lets a join on `hall_id` recover it for any room. Likewise, `HousingAssignment` records one stay and joins to the room for capacity. Its overlap rule also means a student's move-in date identifies at most one of their stays, as does their move-out date.
 
 ## 4. Mapping to the relational schema
 
@@ -105,14 +114,16 @@ Describe the data-generation approach, row counts, referential loading order,
 views, procedures/functions, triggers, and representative workload queries.
 Explain the purpose of the security or reporting view.
 
-TODO: Define the scenario's reports: occupancy by hall/term, average time to
-close, RAs on duty schedule, and rooms with repeated issues. State your team's
-definitions and expected outputs before documenting the implemented SQL.
+Q01 counts assignments active on a chosen date in a chosen term. It uses a left join to keep empty rooms in the result. Counting assignment IDs gives those rooms zero occupants. Grouping by room before summing by hall counts each room's capacity once. On October 1, 2026, the seed data gives Camino one occupied bed out of two and Founders one out of one.
+
+The average time to close, RA duty schedule, and repeated-issue reports still need definitions.
 
 Summarize three baseline/tuned query comparisons from `performance.md`. Justify
 each index by access pattern and selectivity; discuss storage and write costs.
 
 ## 6. Integrity, reliability, and limitations
+
+Both assignment triggers use `FOR UPDATE` to lock the student and then the room. The room lock serializes bookings for the same room, and the nightly `FOR SHARE` read sees a booking that committed while it waited. In Case 04, the test reads the error message because both capacity and overlap violations use SQLSTATE `45000`. It verifies zero rows for the test student before rollback, when it can still detect a mistakenly accepted insert.
 
 Explain expected-error handling, COMMIT/ROLLBACK behavior, savepoints, and the
 transaction cases in `../sql/08_transactions.sql`. Describe how isolation is

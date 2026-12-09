@@ -11,6 +11,6 @@ Use the team's scenario brief in `../README.md` when completing these documents.
 3. Record real query plans and baseline/tuned measurements in `performance.md`.
    Summarize the results in the design rationale and link supporting evidence.
 
-No ERD image or completed design report has been generated. The entities,
-relationships, and precise business-rule definitions still need your team's
-decisions for the selected Campus Housing & Maintenance scenario.
+The current [ERD export](erd.png) shows the planned entities. The
+[design rationale](design_rationale.md) records the corrected minimum
+cardinalities for the five implemented housing tables and their assignment rules.
