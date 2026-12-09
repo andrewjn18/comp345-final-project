@@ -30,7 +30,7 @@ GROUP BY
   Room.room_number,
   Room.capacity;
 
---View 2: Maintenance Request Summary
+-- View 2: Maintenance Request Summary
 CREATE OR REPLACE VIEW MaintenanceSummary AS
 SELECT
   MaintenanceRequest.request_id,
@@ -49,7 +49,7 @@ JOIN ResidenceHall
 JOIN Student
   ON MaintenanceRequest.student_id = Student.student_id;
 
---View 3: Vendor work order assignments
+-- View 3: Vendor work order assignments
 CREATE OR REPLACE VIEW VendorWorkOrders AS
 SELECT
   WorkOrder.work_order_id,
