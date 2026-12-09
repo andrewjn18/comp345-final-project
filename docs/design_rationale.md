@@ -141,6 +141,8 @@ choices. Explain which rules require stored logic instead of simple constraints.
 | WorkOrderVendor | (`work_order_id`, `vendor_id`) | `work_order_id` -> WorkOrder, `vendor_id` -> Vendor | Composite primary key; `assigned_date` NOT NULL |
 | Billing | `billing_id` | `assignment_id` -> HousingAssignment | `assignment_id`, `amount`, `charge_date`, and `status` NOT NULL; CHECK (`amount >= 0`) |
 
+We used INT for IDs, VARCHAR for names and descriptions, DATE and DATETIME for dates and schedules, and DECIMAL(10,2) for billing amounts. We used NOT NULL for required information and UNIQUE to prevent duplicate values. Foreign keys connect our tables and prevent records from referencing information that doesn't exist. Since we did not specify ON DELETE or ON UPDATE actions, MySQL uses restrictive behavior to protect referenced records. We also used CHECK constraints for rules like positive room capacity and valid dates. More complicated rules, such as overlapping housing assignments and vendor insurance expiration, require triggers.
+
 ## 5. Implementation, workload, and performance
 
 Describe the data-generation approach, row counts, referential loading order,
