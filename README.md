@@ -100,6 +100,9 @@ chmod +x scripts/load.sh scripts/explain.sh
 mysql -h 127.0.0.1 -P 3306 -u root -p comp345_final_project < sql/07_queries.sql
 mysql -h 127.0.0.1 -P 3306 -u root -p comp345_final_project < sql/08_transactions.sql
 
+# Run Case 06 using two independent MySQL connections.
+python3 scripts/test_isolation
+
 # Compare baseline and tuned plans for Q09, Q01, and Q07 on the loaded database.
 ./scripts/explain.sh
 ```
