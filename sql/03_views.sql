@@ -9,4 +9,22 @@
 -- If calling a view a security view, explain the actual permissions that enforce
 -- access through that view; selecting fewer columns alone is not an access policy.
 
-SELECT 'TODO: implement at least three views in 03_views.sql.' AS starter_status;
+CREATE OR REPLACE VIEW HousingOccupancy AS
+SELECT
+  ResidenceHall.hall_name,
+  Room.room_number,
+  Room.capacity,
+  COUNT(HousingAssignment.assignment_id) AS occupied_beds
+FROM ResidenceHall
+JOIN Room
+  ON ResidenceHall.hall_id = Room.hall_id
+LEFT JOIN HousingAssignment
+  ON Room.room_id = HousingAssignment.room_id
+  AND CURDATE() >= HousingAssignment.move_in_date
+  AND CURDATE() < HousingAssignment.move_out_date
+GROUP BY
+  ResidenceHall.hall_id,
+  ResidenceHall.hall_name,
+  Room.room_id,
+  Room.room_number,
+  Room.capacity;
