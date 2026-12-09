@@ -58,7 +58,18 @@ JOIN Room AS r ON r.room_id = i.room_id
 JOIN ResidenceHall AS h ON h.hall_id = r.hall_id
 ORDER BY h.hall_name, r.room_number, i.issue_description;
 
--- Q03 TODO: Window function, such as ROW_NUMBER, RANK, or a running total.
+-- Q03: Show maintenance requests from newest to oldest for each room.
+-- ROW_NUMBER ranks the requests separately for each room.
+SELECT h.hall_name, r.room_number, m.request_id, m.issue_description,
+       m.reported_at,
+       ROW_NUMBER() OVER (
+           PARTITION BY m.room_id
+           ORDER BY m.reported_at DESC
+       ) AS request_rank
+FROM MaintenanceRequest AS m
+JOIN Room AS r ON r.room_id = m.room_id
+JOIN ResidenceHall AS h ON h.hall_id = r.hall_id
+ORDER BY h.hall_name, r.room_number, request_rank;
 
 -- Q04 TODO: Correlated subquery or EXISTS.
 
