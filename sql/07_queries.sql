@@ -136,6 +136,16 @@ LEFT JOIN HousingAssignment AS a ON a.student_id = s.student_id
 WHERE a.assignment_id IS NULL
 ORDER BY s.student_id;
 
--- Q09 TODO: Date/range/status-based application lookup.
+-- Q09: Help maintenance staff find open maintenance requests.
+-- Show requests reported during October 2026.
+SELECT m.request_id, h.hall_name, r.room_number,
+       m.issue_description, m.reported_at, m.status
+FROM MaintenanceRequest AS m
+JOIN Room AS r ON r.room_id = m.room_id
+JOIN ResidenceHall AS h ON h.hall_id = r.hall_id
+WHERE m.status = 'Open'
+  AND m.reported_at >= '2026-10-01'
+  AND m.reported_at < '2026-11-01'
+ORDER BY m.reported_at;
 
 -- Q10 TODO: Another housing or maintenance application/analyst query.
