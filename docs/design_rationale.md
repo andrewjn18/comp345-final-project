@@ -128,7 +128,18 @@ choices. Explain which rules require stored logic instead of simple constraints.
 
 | Table | Primary key | Foreign keys | Other constraints |
 | --- | --- | --- | --- |
-| TODO | TODO | TODO | TODO |
+| ResidenceHall | `hall_id` | None | `hall_name` UNIQUE and NOT NULL |
+| Room | `room_id` | `hall_id` → ResidenceHall | `hall_id`, `room_number`, and `capacity` NOT NULL; UNIQUE (`hall_id`, `room_number`); CHECK (`capacity > 0`) |
+| Student | `student_id` | None | `email` UNIQUE and NOT NULL |
+| Term | `term_id` | None | `term_name`, `start_date`, and `end_date` NOT NULL; `term_name` UNIQUE; CHECK (`end_date > start_date`) |
+| HousingAssignment | `assignment_id` | `student_id` → Student, `room_id` → Room, `term_id` → Term | Foreign keys and dates NOT NULL; CHECK (`move_out_date > move_in_date`) |
+| MaintenanceRequest | `request_id` | `room_id` → Room, `student_id` → Student | Foreign keys, `issue_description`, `reported_at`, and `status` NOT NULL |
+| WorkOrder | `work_order_id` | `request_id` → MaintenanceRequest | `request_id`, `opened_at`, and `status` NOT NULL; CHECK ensures closed orders have a valid closing date |
+| ResidentAssistant | `student_id` | `student_id` → Student | `start_date` and `end_date` NOT NULL; CHECK (`end_date >= start_date`) |
+| RADuty | `duty_id` | `student_id` → ResidentAssistant, `hall_id` → ResidenceHall | Foreign keys and duty times NOT NULL; CHECK (`duty_end > duty_start`) |
+| Vendor | `vendor_id` | None | `vendor_name`, `contact_email`, and `insurance_expiry_date` NOT NULL |
+| WorkOrderVendor | (`work_order_id`, `vendor_id`) | `work_order_id` → WorkOrder, `vendor_id` → Vendor | Composite primary key; `assigned_date` NOT NULL |
+| Billing | `billing_id` | `assignment_id` → HousingAssignment | `assignment_id`, `amount`, `charge_date`, and `status` NOT NULL; CHECK (`amount >= 0`) |
 
 ## 5. Implementation, workload, and performance
 
