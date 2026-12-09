@@ -63,7 +63,7 @@ JOIN WorkOrder
 JOIN Vendor
   ON WorkOrderVendor.vendor_id = Vendor.vendor_id
 JOIN MaintenanceRequest
-  ON WorkOrder.request_id = MaintenanceRequest.resquest_id;
+  ON WorkOrder.request_id = MaintenanceRequest.request_id;
 
 
 
