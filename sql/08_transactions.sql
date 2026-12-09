@@ -114,8 +114,93 @@ DELIMITER ;
 CALL test_atomicity_rollback();
 DROP PROCEDURE test_atomicity_rollback;
 
--- CASE 03 TODO: FK, UNIQUE, and NOT NULL violations as separate handled subcases;
--- confirm that each rejected operation leaves the intended database state intact.
+-- CASE 03: Test FK, UNIQUE, and NOT NULL constraints.
+-- Each invalid insert should fail without saving any data.
+DROP PROCEDURE IF EXISTS test_constraint_rejections;
+
+DELIMITER //
+CREATE PROCEDURE test_constraint_rejections()
+BEGIN
+    DECLARE v_fk_error INT DEFAULT 0;
+    DECLARE v_unique_error INT DEFAULT 0;
+    DECLARE v_null_error INT DEFAULT 0;
+    DECLARE v_existing_email VARCHAR(100);
+    DECLARE v_students_before BIGINT;
+    DECLARE v_students_after BIGINT;
+    DECLARE v_requests_before BIGINT;
+    DECLARE v_requests_after BIGINT;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        SELECT 'Constraint tests' AS test_case, 'FAIL' AS result,
+               'Unexpected SQL error' AS observed_message;
+    END;
+
+    SELECT email INTO v_existing_email
+    FROM Student
+    WHERE student_id = 1;
+
+    SELECT COUNT(*) INTO v_students_before FROM Student;
+    SELECT COUNT(*) INTO v_requests_before FROM MaintenanceRequest;
+
+    START TRANSACTION;
+
+    -- Test foreign key constraint.
+    BEGIN
+        DECLARE CONTINUE HANDLER FOR SQLEXCEPTION
+            GET STACKED DIAGNOSTICS CONDITION 1 v_fk_error = MYSQL_ERRNO;
+
+        INSERT INTO MaintenanceRequest
+            (room_id, student_id, issue_description, reported_at, status)
+        VALUES (-1, 1, 'Test request', '2026-10-25 12:00:00', 'Open');
+    END;
+
+    -- Test UNIQUE constraint.
+    BEGIN
+        DECLARE CONTINUE HANDLER FOR SQLEXCEPTION
+            GET STACKED DIAGNOSTICS CONDITION 1 v_unique_error = MYSQL_ERRNO;
+
+        INSERT INTO Student (first_name, last_name, email)
+        VALUES ('Duplicate', 'Test', v_existing_email);
+    END;
+
+    -- Test NOT NULL constraint.
+    BEGIN
+        DECLARE CONTINUE HANDLER FOR SQLEXCEPTION
+            GET STACKED DIAGNOSTICS CONDITION 1 v_null_error = MYSQL_ERRNO;
+
+        INSERT INTO Student (first_name, last_name, email)
+        VALUES ('Missing', 'Email', NULL);
+    END;
+
+    ROLLBACK;
+
+    SELECT COUNT(*) INTO v_students_after FROM Student;
+    SELECT COUNT(*) INTO v_requests_after FROM MaintenanceRequest;
+
+    SELECT 'Foreign key violation' AS test_case,
+           CASE WHEN v_fk_error = 1452 THEN 'PASS' ELSE 'FAIL' END AS result,
+           v_fk_error AS observed_error
+    UNION ALL
+    SELECT 'UNIQUE violation',
+           CASE WHEN v_unique_error = 1062 THEN 'PASS' ELSE 'FAIL' END,
+           v_unique_error
+    UNION ALL
+    SELECT 'NOT NULL violation',
+           CASE WHEN v_null_error = 1048 THEN 'PASS' ELSE 'FAIL' END,
+           v_null_error
+    UNION ALL
+    SELECT 'No changes saved',
+           CASE WHEN v_students_before = v_students_after
+                     AND v_requests_before = v_requests_after
+                THEN 'PASS' ELSE 'FAIL' END,
+           NULL;
+END//
+DELIMITER ;
+
+CALL test_constraint_rejections();
+DROP PROCEDURE test_constraint_rejections;
 
 -- CASE 04: Room 1002 is free on September 30 and full on October 1.
 -- A two-night insert must raise the capacity error and leave zero rows for the test student.
