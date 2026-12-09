@@ -163,17 +163,17 @@ and [login-path options](https://dev.mysql.com/doc/refman/8.4/en/option-file-opt
 ## Implementation checklist
 
 - [ ] Document actors, scope, and business rules for Campus Housing & Maintenance.
-- [ ] Model 8-12 core entities, at least 3 many-to-one relationships, and at
+- [x] Model 8-12 core entities, at least 3 many-to-one relationships, and at
   least 2 many-to-many relationships resolved with populated bridge tables.
 - [ ] Export `docs/erd.png` with keys, cardinality, participation, and assumptions.
 - [ ] Document functional dependencies and reasoning to 3NF/BCNF.
-- [ ] Add primary/foreign keys, NOT NULL, UNIQUE, and at least 3 business CHECKs.
-- [ ] Seed at least 100 total rows, including one table with at least 50 rows.
-- [ ] Implement at least 3 views, including a security or reporting view.
-- [ ] Implement at least 2 stored procedures/functions and at least 2 triggers.
-- [ ] Implement at least 10 workload queries covering the required SQL features.
+- [x] Add primary/foreign keys, NOT NULL, UNIQUE, and at least 3 business CHECKs.
+- [x] Seed at least 100 total rows, including one table with at least 50 rows.
+- [x] Implement at least 3 views, including a security or reporting view.
+- [x] Implement at least 2 stored procedures/functions and at least 2 triggers.
+- [x] Implement at least 10 workload queries covering the required SQL features.
 - [x] Compare baseline and tuned performance for three key queries and justify the indexes.
-- [ ] Implement at least 5 transaction test cases with explicit PASS/FAIL output,
+- [x] Implement at least 5 transaction test cases with explicit PASS/FAIL output,
   expected-error handling, cleanup, and meaningful ACID/isolation demonstrations.
 - [ ] Verify setup and demonstrations can be rerun without leftover test data.
 - [ ] Finish the 3-6 page rationale and document exact commands/expected outputs.
