@@ -9,6 +9,7 @@
 -- If calling a view a security view, explain the actual permissions that enforce
 -- access through that view; selecting fewer columns alone is not an access policy.
 
+-- View 1: Current room occupancy
 CREATE OR REPLACE VIEW HousingOccupancy AS
 SELECT
   ResidenceHall.hall_name,
@@ -28,3 +29,22 @@ GROUP BY
   Room.room_id,
   Room.room_number,
   Room.capacity;
+
+--View 2: Maintenance Request Summary
+CREATE OR REPLACE VIEW MaintenanceSummary AS
+SELECT
+  MaintenanceRequest.request_id,
+  ResidenceHall.hall_name,
+  Room.room_number,
+  Student.first_name,
+  Student.last_name,
+  MaintenanceRequest.issue_description,
+  MaintenanceRequest.reported_at,
+  MaintenanceRequest.status
+FROM MaintenanceRequest
+JOIN Room
+  ON MaintenanceRequest.room_id = Room.room_id
+JOIN ResidenceHall
+  ON Room.hall_id = ResidenceHall.hall_id
+JOIN Student
+  ON MaintenanceRequest.student_id = Student.student_id;
