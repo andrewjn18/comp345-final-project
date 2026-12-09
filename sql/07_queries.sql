@@ -148,4 +148,11 @@ WHERE m.status = 'Open'
   AND m.reported_at < '2026-11-01'
 ORDER BY m.reported_at;
 
--- Q10 TODO: Another housing or maintenance application/analyst query.
+-- Q10: Help maintenance staff compare work order assignments by vendor.
+-- Count how many work orders each vendor has been assigned.
+SELECT v.vendor_id, v.vendor_name,
+       COUNT(wv.work_order_id) AS total_work_orders
+FROM Vendor AS v
+LEFT JOIN WorkOrderVendor AS wv ON wv.vendor_id = v.vendor_id
+GROUP BY v.vendor_id, v.vendor_name
+ORDER BY total_work_orders DESC, v.vendor_name;
