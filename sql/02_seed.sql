@@ -53,3 +53,10 @@ INSERT INTO RADuty (duty_id, student_id, hall_id, duty_start, duty_end) VALUES
     (1, 1, 1, '2026-10-15 16:00:00', '2026-10-15 20:00:00'),
     (2, 2, 1, '2026-10-15 20:00:00', '2026-10-16 00:00:00'),
     (3, 1, 2, '2026-10-16 18:00:00', '2026-10-16 22:00:00');
+
+INSERT INTO Vendor (vendor_id, vendor_name, contact_email, insurance_expiry_date) VALUES
+    (1, 'Campus Plumbing Services', 'contact@campusplumbing.example', '2027-12-31'),
+    (2, 'Reliable Electrical', 'info@reliableelectrical.example', '2027-06-30'),
+    (3, 'Green Cleaning Services', 'office@greencleaning.example', '2027-09-15'),
+    (4, 'West Coast HVAC', 'service@westcoasthvac.example', '2027-11-30'),
+    (5, 'Campus Pest Control', 'help@campuspestcontrol.example', '2027-08-31');
