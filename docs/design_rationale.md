@@ -24,7 +24,6 @@ The rule labels below come from the scenario brief.
 | BR-01 | Occupied beds cannot exceed a room's capacity on any night | Founders 245 is free September 30 and full October 1. A September 30 arrival can check out October 1. Extending the stay to October 2 would overbook the room. | A `CHECK` requires positive capacity. Both assignment triggers call `check_room_capacity`, which counts occupants on each night of the proposed stay. |
 | BR-02 | One active assignment per student | The October 1 move from Camino 242 to Founders 245 works because the first assignment ends when the second begins. | Both triggers check the student's dates across all rooms and terms. An edit excludes the assignment's original ID. |
 | BR-03 | Work orders must reference valid rooms | Work orders 1 and 2 both identify Camino 242 through request 1. | `WorkOrder.request_id` is a required foreign key to `MaintenanceRequest.request_id`. Each request's required `room_id` references `Room.room_id`. Storing the room on the request gives every job for that request the same room. |
-| BR-04 | Vendor insurance expiry dates | A vendor cannot be assigned to a repair if their insurance expired before the assignment date | A planned trigger checks the expiry date when assigning work. |
 
 ## 2. Conceptual model and ERD
 
