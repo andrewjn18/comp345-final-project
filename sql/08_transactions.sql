@@ -11,8 +11,44 @@
 -- Assert postconditions and remove test data with ROLLBACK or deliberate cleanup.
 -- Keep CREATE/DROP test-routine DDL outside test transactions (implicit commits).
 
--- CASE 01 TODO: Successful multi-table COMMIT. Verify persisted values in later
--- queries, then clean up. Explain what this does and does not show about durability.
+-- CASE 01: Successful multi-table COMMIT.
+-- Add a student and maintenance request, verify both, then clean up.
+START TRANSACTION;
+
+INSERT INTO Student (first_name, last_name, email)
+VALUES ('Commit', 'Test', CONCAT('commit-', UUID(), '@example.invalid'));
+
+SET @case01_student_id = LAST_INSERT_ID();
+
+INSERT INTO MaintenanceRequest (room_id, student_id, issue_description, reported_at, status)
+VALUES (1001, @case01_student_id, 'Test maintenance request', '2026-10-24 12:00:00', 'Open');
+
+SET @case01_request_id = LAST_INSERT_ID();
+
+COMMIT;
+
+SELECT COUNT(*) INTO @case01_saved_rows
+FROM MaintenanceRequest
+WHERE request_id = @case01_request_id
+  AND student_id = @case01_student_id;
+
+START TRANSACTION;
+
+DELETE FROM MaintenanceRequest
+WHERE request_id = @case01_request_id;
+
+DELETE FROM Student
+WHERE student_id = @case01_student_id;
+
+COMMIT;
+
+SELECT 'Successful multi-table COMMIT' AS test_case,
+       CASE WHEN @case01_saved_rows = 1
+                 AND NOT EXISTS (
+                     SELECT 1 FROM Student
+                     WHERE student_id = @case01_student_id
+                 )
+            THEN 'PASS' ELSE 'FAIL' END AS result;
 
 -- CASE 02 TODO: Multi-statement atomicity. Cause a controlled business/CHECK error,
 -- roll back, and verify that none of the transaction's earlier writes remain.
