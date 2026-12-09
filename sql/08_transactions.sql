@@ -50,8 +50,69 @@ SELECT 'Successful multi-table COMMIT' AS test_case,
                  )
             THEN 'PASS' ELSE 'FAIL' END AS result;
 
--- CASE 02 TODO: Multi-statement atomicity. Cause a controlled business/CHECK error,
--- roll back, and verify that none of the transaction's earlier writes remain.
+-- CASE 02: Multi-statement atomicity and ROLLBACK.
+-- Add a student, cause a CHECK error, and verify the student was not saved.
+DROP PROCEDURE IF EXISTS test_atomicity_rollback;
+
+DELIMITER //
+CREATE PROCEDURE test_atomicity_rollback()
+BEGIN
+    DECLARE v_student_id INT;
+    DECLARE v_message TEXT;
+    DECLARE v_error_number INT;
+    DECLARE v_saved_rows BIGINT;
+    DECLARE v_original_capacity INT;
+    DECLARE v_final_capacity INT;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        GET STACKED DIAGNOSTICS CONDITION 1 v_message = MESSAGE_TEXT;
+        ROLLBACK;
+        SELECT 'Multi-statement atomicity' AS test_case, 'FAIL' AS result,
+               v_message AS observed_message;
+    END;
+
+    SELECT capacity INTO v_original_capacity
+    FROM Room
+    WHERE room_id = 1001;
+
+    START TRANSACTION;
+
+    INSERT INTO Student (first_name, last_name, email)
+    VALUES ('Rollback', 'Test', CONCAT('rollback-', UUID(), '@example.invalid'));
+    SET v_student_id = LAST_INSERT_ID();
+
+    BEGIN
+        DECLARE CONTINUE HANDLER FOR SQLEXCEPTION
+            GET STACKED DIAGNOSTICS CONDITION 1
+                v_error_number = MYSQL_ERRNO, v_message = MESSAGE_TEXT;
+
+        UPDATE Room
+        SET capacity = 0
+        WHERE room_id = 1001;
+    END;
+
+    ROLLBACK;
+
+    SELECT COUNT(*) INTO v_saved_rows
+    FROM Student
+    WHERE student_id = v_student_id;
+
+    SELECT capacity INTO v_final_capacity
+    FROM Room
+    WHERE room_id = 1001;
+
+    SELECT 'Multi-statement atomicity' AS test_case,
+           CASE WHEN v_error_number = 3819
+                     AND v_saved_rows = 0
+                     AND v_final_capacity = v_original_capacity
+                THEN 'PASS' ELSE 'FAIL' END AS result,
+           v_message AS observed_message, v_saved_rows AS remaining_students;
+END//
+DELIMITER ;
+
+CALL test_atomicity_rollback();
+DROP PROCEDURE test_atomicity_rollback;
 
 -- CASE 03 TODO: FK, UNIQUE, and NOT NULL violations as separate handled subcases;
 -- confirm that each rejected operation leaves the intended database state intact.
