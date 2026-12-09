@@ -68,3 +68,45 @@ BEGIN
     END IF;
 END//
 DELIMITER ;
+
+
+-- Trigger 3: Check vendor insurance before assignment
+DROP TRIGGER IF EXISTS check_vendor_insurance_insert;
+
+DELIMITER //
+CREATE TRIGGER check_vendor_insurance_insert
+BEFORE INSERT ON WorkOrderVendor
+FOR EACH ROW
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM Vendor
+        WHERE vendor_id = NEW.vendor_id
+          AND insurance_expiry_date < NEW.assigned_date
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Vendor insurance has expired';
+    END IF;
+END//
+DELIMITER ;
+
+
+-- Trigger 4: Check vendor insurance when updating assignment
+DROP TRIGGER IF EXISTS check_vendor_insurance_update;
+
+DELIMITER //
+CREATE TRIGGER check_vendor_insurance_update
+BEFORE UPDATE ON WorkOrderVendor
+FOR EACH ROW
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM Vendor
+        WHERE vendor_id = NEW.vendor_id
+          AND insurance_expiry_date < NEW.assigned_date
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Vendor insurance has expired';
+    END IF;
+END//
+DELIMITER ;
