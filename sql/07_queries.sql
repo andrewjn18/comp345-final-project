@@ -4,7 +4,7 @@
 --   Q01: Occupancy by hall/term.
 --   TODO: Average time to close.
 --   TODO: RAs on duty schedule.
---   TODO: Rooms with repeated issues.
+--   Q02: Rooms with repeated issues.
 -- Your team defines each report and decides how the ten queries below cover
 -- these topics and the required SQL features.
 -- For each query, document its purpose, expected columns/result, and business use.
@@ -41,7 +41,22 @@ FROM room_occupancy
 GROUP BY term_name, as_of_date, hall_name
 ORDER BY hall_name;
 
--- Q02 TODO: Aggregation with GROUP BY (and HAVING where meaningful).
+-- Q02: Help maintenance staff see where the same problem has recurred and when it was reported.
+-- Count open and closed requests across all recorded dates.
+WITH repeated_issues AS (
+    SELECT room_id, issue_description, COUNT(*) AS request_count,
+           MIN(reported_at) AS first_reported_at,
+           MAX(reported_at) AS latest_reported_at
+    FROM MaintenanceRequest
+    GROUP BY room_id, issue_description
+    HAVING COUNT(*) >= 2
+)
+SELECT i.room_id, h.hall_name, r.room_number, i.issue_description,
+       i.request_count, i.first_reported_at, i.latest_reported_at
+FROM repeated_issues AS i
+JOIN Room AS r ON r.room_id = i.room_id
+JOIN ResidenceHall AS h ON h.hall_id = r.hall_id
+ORDER BY h.hall_name, r.room_number, i.issue_description;
 
 -- Q03 TODO: Window function, such as ROW_NUMBER, RANK, or a running total.
 

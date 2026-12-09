@@ -116,7 +116,9 @@ Explain the purpose of the security or reporting view.
 
 Q01 counts assignments active on a chosen date in a chosen term. It uses a left join to keep empty rooms in the result. Counting assignment IDs gives those rooms zero occupants. Grouping by room before summing by hall counts each room's capacity once. On October 1, 2026, the seed data gives Camino one occupied bed out of two and Founders one out of one.
 
-The average time to close, RA duty schedule, and repeated-issue reports still need definitions.
+Q02 defines a repeated issue as two or more requests with the same issue description in the same room. It counts open and closed requests across all recorded dates. Each result shows the hall and room, the request count, and the first and latest report times. For Camino Hall 242 (room ID 1001), the closed October 5 laundry report and the open October 19 report count as two requests for the same problem.
+
+The average time to close and RA duty schedule reports still need definitions.
 
 Summarize three baseline/tuned query comparisons from `performance.md`. Justify
 each index by access pattern and selectivity; discuss storage and write costs.
