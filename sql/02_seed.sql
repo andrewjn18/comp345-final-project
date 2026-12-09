@@ -60,3 +60,9 @@ INSERT INTO Vendor (vendor_id, vendor_name, contact_email, insurance_expiry_date
     (3, 'Green Cleaning Services', 'office@greencleaning.example', '2027-09-15'),
     (4, 'West Coast HVAC', 'service@westcoasthvac.example', '2027-11-30'),
     (5, 'Campus Pest Control', 'help@campuspestcontrol.example', '2027-08-31');
+
+INSERT INTO WorkOrderVendor (work_order_id, vendor_id, assigned_date) VALUES
+    (1, 1, '2026-10-05'),
+    (2, 2, '2026-10-05'),
+    (3, 5, '2026-10-22'),
+    (3, 3, '2026-10-22');
