@@ -38,12 +38,10 @@ and repeated maintenance issues.
 
 ## Team
 
-The assignment calls for 2-4 students.
-
-| Team member | GitHub username | Responsibilities |
-| --- | --- | --- |
-| TODO | TODO | TODO |
-| TODO | TODO | TODO |
+| Team member | Responsibilities |
+| --- | --- |
+| Jason Cavazos | SQL views, workload queries, transaction tests, and database testing |
+| Andrew Nuha | Database design, stored procedures, triggers, indexes, performance testing, and documentation |
 
 ## Repository layout
 
