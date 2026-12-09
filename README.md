@@ -30,9 +30,11 @@ Report topics to develop:
 - RAs on duty schedule.
 - Rooms with repeated issues.
 
-TODO: Define the precise meaning, scope, and assumptions behind these items.
-The team will choose the entities, attributes, relationships, enforcement
-mechanisms, query definitions, and test cases.
+The database uses stored procedures and triggers to check room capacity,
+prevent overlapping housing assignments, and verify vendor insurance dates.
+Foreign keys ensure that work orders reference valid rooms. The reporting
+queries cover occupancy, maintenance completion times, RA duty schedules,
+and repeated maintenance issues.
 
 ## Team
 
