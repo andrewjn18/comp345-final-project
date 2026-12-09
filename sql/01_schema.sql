@@ -61,3 +61,14 @@ CREATE TABLE HousingAssignment (
     FOREIGN KEY (term_id) REFERENCES Term(term_id),
     CHECK (move_out_date > move_in_date)
 );
+
+CREATE TABLE MaintenanceRequest (
+    request_id INT AUTO_INCREMENT PRIMARY KEY,
+    room_id INT NOT NULL,
+    student_id INT NOT NULL,
+    issue_description VARCHAR(255) NOT NULL,
+    reported_at DATETIME NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    FOREIGN KEY (room_id) REFERENCES Room(room_id),
+    FOREIGN KEY (student_id) REFERENCES Student(student_id)
+);

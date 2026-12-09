@@ -32,3 +32,10 @@ INSERT INTO HousingAssignment (
     (1, 1, 1001, 1, '2026-08-30', '2026-10-01'),
     (2, 1, 1002, 1, '2026-10-01', '2026-12-19'),
     (3, 2, 1001, 1, '2026-08-30', '2026-12-19');
+
+INSERT INTO MaintenanceRequest (
+    request_id, room_id, student_id, issue_description, reported_at, status
+) VALUES
+    (1, 1001, 2, 'Laundry machine stops before the spin cycle.', '2026-10-05 08:15:00', 'Closed'),
+    (2, 1001, 2, 'Laundry machine stops before the spin cycle.', '2026-10-19 17:40:00', 'Open'),
+    (3, 1002, 1, 'Ant infestation around the window.', '2026-10-21 19:30:00', 'Open');
