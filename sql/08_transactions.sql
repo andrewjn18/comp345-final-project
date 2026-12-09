@@ -250,7 +250,71 @@ DELIMITER ;
 CALL test_capacity_on_second_night();
 DROP PROCEDURE test_capacity_on_second_night;
 
--- CASE 05 TODO: SAVEPOINT, ROLLBACK TO SAVEPOINT, and final transaction cleanup.
+-- CASE 05: Test SAVEPOINT and partial ROLLBACK.
+-- Undo the second student update, then roll back the entire transaction.
+DROP PROCEDURE IF EXISTS test_savepoint_rollback;
+
+DELIMITER //
+CREATE PROCEDURE test_savepoint_rollback()
+BEGIN
+    DECLARE v_original_first_name VARCHAR(50);
+    DECLARE v_original_last_name VARCHAR(50);
+    DECLARE v_partial_first_name VARCHAR(50);
+    DECLARE v_partial_last_name VARCHAR(50);
+    DECLARE v_final_first_name VARCHAR(50);
+    DECLARE v_final_last_name VARCHAR(50);
+    DECLARE v_message TEXT;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        GET STACKED DIAGNOSTICS CONDITION 1 v_message = MESSAGE_TEXT;
+        ROLLBACK;
+        SELECT 'SAVEPOINT test' AS test_case, 'FAIL' AS result,
+               v_message AS observed_message;
+    END;
+
+    SELECT first_name, last_name
+    INTO v_original_first_name, v_original_last_name
+    FROM Student
+    WHERE student_id = 1;
+
+    START TRANSACTION;
+
+    UPDATE Student
+    SET first_name = 'SavepointTest'
+    WHERE student_id = 1;
+
+    SAVEPOINT after_first_update;
+
+    UPDATE Student
+    SET last_name = 'Temporary'
+    WHERE student_id = 1;
+
+    ROLLBACK TO SAVEPOINT after_first_update;
+
+    SELECT first_name, last_name
+    INTO v_partial_first_name, v_partial_last_name
+    FROM Student
+    WHERE student_id = 1;
+
+    ROLLBACK;
+
+    SELECT first_name, last_name
+    INTO v_final_first_name, v_final_last_name
+    FROM Student
+    WHERE student_id = 1;
+
+    SELECT 'SAVEPOINT test' AS test_case,
+           CASE WHEN v_partial_first_name = 'SavepointTest'
+                     AND v_partial_last_name = v_original_last_name
+                     AND v_final_first_name = v_original_first_name
+                     AND v_final_last_name = v_original_last_name
+                THEN 'PASS' ELSE 'FAIL' END AS result;
+END//
+DELIMITER ;
+
+CALL test_savepoint_rollback();
+DROP PROCEDURE test_savepoint_rollback;
 
 -- CASE 06 TODO: Isolation behavior using two independent, coordinated sessions.
 -- A single sequential connection cannot prove concurrent visibility/isolation.
