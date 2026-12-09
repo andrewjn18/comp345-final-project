@@ -112,6 +112,14 @@ The remaining seven tables manage resident assistants, maintenance requests, wor
 | WorkOrderVendor | `(work_order_id, vendor_id)` | `assigned_date` |
 | Billing | `billing_id` | `assignment_id`, `amount`, `charge_date`, `status` |
 
+Our database follows 3NF to avoid repeating information and keep our data consistent.
+
+For 1NF, each table stores individual values without repeating groups. For 2NF, attributes depend on the entire key. For example, in WorkOrderVendor, the assigned_date depends on both work_order_id and vendor_id. For 3NF, we avoid storing information that depends on other non-key attributes. For example, hall names and locations are stored in ResidenceHall instead of being repeated in Room.
+
+This also helps avoid data anomalies. If a vendor changes their email, we only update it once (update anomaly). We can add a residence hall without having any rooms yet (insertion anomaly), and removing a vendor from a work order doesn't delete the vendor's information (deletion anomaly).
+
+Overall, separating the tables helps prevent duplicate information while keeping everything connected through primary and foreign keys.
+
 ## 4. Mapping to the relational schema
 
 Map ERD entities and relationships to tables, columns, keys, data types, and
