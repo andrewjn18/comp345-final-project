@@ -98,6 +98,20 @@ The five housing tables have the functional dependencies below. Under the docume
 
 A room number can repeat in another hall. Storing the hall name in every room would make a hall rename a multirow update. Storing it once in `ResidenceHall` lets a join on `hall_id` recover it for any room. Likewise, `HousingAssignment` records one stay and joins to the room for capacity. Its overlap rule also means a student's move-in date identifies at most one of their stays, as does their move-out date.
 
+Functional Dependencies for the Remaining Tables
+
+The remaining seven tables manage resident assistants, maintenance requests, work orders, vendors, and billing. Their functional dependencies are listed below.
+
+| Relation | Determinant | Attributes it determines |
+| --- | --- | --- |
+| ResidentAssistant | `student_id` | `start_date`, `end_date` |
+| RADuty | `duty_id` | `student_id`, `hall_id`, `duty_start`, `duty_end` |
+| MaintenanceRequest | `request_id` | `room_id`, `student_id`, `issue_description`, `reported_at`, `status` |
+| WorkOrder | `work_order_id` | `request_id`, `opened_at`, `closed_at`, `status` |
+| Vendor | `vendor_id` | `vendor_name`, `contact_email`, `insurance_expiry_date` |
+| WorkOrderVendor | `(work_order_id, vendor_id)` | `assigned_date` |
+| Billing | `billing_id` | `assignment_id`, `amount`, `charge_date`, `status` |
+
 ## 4. Mapping to the relational schema
 
 Map ERD entities and relationships to tables, columns, keys, data types, and
