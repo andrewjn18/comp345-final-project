@@ -120,7 +120,7 @@ Q02 defines a repeated issue as two or more requests with the same issue descrip
 
 Q06 measures the average time from opening to closing a work order in each hall. It averages the elapsed seconds for closed orders, then converts the result to hours. In the seed run, Camino Hall had two closed orders for request 1. Each counted once because each was a separate job with its own opening and closing times. The jobs took 90 and 180 minutes, giving an average of 135 minutes (2.25 hours). Founders Hall's only order was still open, so the hall had no completed job to report.
 
-The RA duty schedule report still needs a definition.
+Q07 lists the hall, RA name, and shift start and end times for each RA on duty at the chosen time. A shift includes its start time and excludes its end time. On October 15, 2026, Camino Hall returned exactly one row at each check. Bubba C. (student 1) was on duty at 7:59 p.m., and Ralph F. (student 2) took over at 8:00 p.m. At 8:00 p.m. the following evening, the report showed Bubba C. at Founders Hall.
 
 Summarize three baseline/tuned query comparisons from `performance.md`. Justify
 each index by access pattern and selectivity; discuss storage and write costs.

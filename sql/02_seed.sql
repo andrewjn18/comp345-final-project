@@ -44,3 +44,12 @@ INSERT INTO WorkOrder (work_order_id, request_id, opened_at, closed_at, status) 
     (1, 1, '2026-10-05 09:00:00', '2026-10-05 10:30:00', 'Closed'),
     (2, 1, '2026-10-05 13:00:00', '2026-10-05 16:00:00', 'Closed'),
     (3, 3, '2026-10-22 08:00:00', NULL, 'Open');
+
+INSERT INTO ResidentAssistant (student_id, start_date, end_date) VALUES
+    (1, '2026-08-30', '2026-12-19'),
+    (2, '2026-08-30', '2026-12-19');
+
+INSERT INTO RADuty (duty_id, student_id, hall_id, duty_start, duty_end) VALUES
+    (1, 1, 1, '2026-10-15 16:00:00', '2026-10-15 20:00:00'),
+    (2, 2, 1, '2026-10-15 20:00:00', '2026-10-16 00:00:00'),
+    (3, 1, 2, '2026-10-16 18:00:00', '2026-10-16 22:00:00');

@@ -85,3 +85,22 @@ CREATE TABLE WorkOrder (
         OR (status <> 'Closed' AND closed_at IS NULL)
     )
 );
+
+CREATE TABLE ResidentAssistant (
+    student_id INT PRIMARY KEY,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES Student(student_id),
+    CHECK (end_date >= start_date)
+);
+
+CREATE TABLE RADuty (
+    duty_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    hall_id INT NOT NULL,
+    duty_start DATETIME NOT NULL,
+    duty_end DATETIME NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES ResidentAssistant(student_id),
+    FOREIGN KEY (hall_id) REFERENCES ResidenceHall(hall_id),
+    CHECK (duty_end > duty_start)
+);

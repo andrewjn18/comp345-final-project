@@ -3,7 +3,7 @@
 -- Report topics from the supplied brief:
 --   Q01: Occupancy by hall/term.
 --   Q06: Average hours to close a work order by hall.
---   TODO: RAs on duty schedule.
+--   Q07: RAs on duty by hall at a chosen time.
 --   Q02: Rooms with repeated issues.
 -- Your team defines each report and decides how the ten queries below cover
 -- these topics and the required SQL features.
@@ -81,7 +81,19 @@ FROM closed_work_orders
 GROUP BY hall_id, hall_name
 ORDER BY hall_name;
 
--- Q07 TODO: Many-to-many relationship query through a bridge table.
+-- Q07: Show housing staff which RA is on duty in each hall at the chosen time.
+WITH report_time AS (
+    SELECT TIMESTAMP('2026-10-15 20:00:00') AS as_of_time
+)
+SELECT h.hall_name, CONCAT_WS(' ', s.first_name, s.last_name) AS ra_name,
+       d.duty_start, d.duty_end
+FROM RADuty AS d
+JOIN ResidentAssistant AS a ON a.student_id = d.student_id
+JOIN Student AS s ON s.student_id = a.student_id
+JOIN ResidenceHall AS h ON h.hall_id = d.hall_id
+CROSS JOIN report_time AS t
+WHERE d.duty_start <= t.as_of_time AND t.as_of_time < d.duty_end
+ORDER BY h.hall_name, d.duty_start, d.duty_id;
 
 -- Q08 TODO: Missing-related-data report using LEFT JOIN or NOT EXISTS.
 
