@@ -209,5 +209,8 @@ The repository stores your source files; run the database locally with MySQL.
 - **Follow-up use:** Scenario-specific headings and TODO prompts only. The team
   remains responsible for all project design and implementation work.
 - For the later rehearsal and tuning request, Codex corrected the Q04 student ID, implemented the Q09, Q01, and Q07 index comparisons, and measured their execution plans on the project seed.
-- **Team verification:** TODO. Review generated files, implement the project,
-  and verify all results before submission. Keep recording later tools/prompts.
+- **Team verification:** The team tested the database using MySQL, successfully loaded the schema and sample data, verified all 10 workload queries and 3 views, tested the stored procedures, and confirmed all 6 transaction test cases passed. Performance testing and execution plans are documented in docs/performance.md.
+
+- **Tool:** OpenAI ChatGPT.
+
+Use: Assisted with drafting and reviewing beginner-level SQL queries, stored procedures, transaction tests, and database documentation. Helped test COMMIT, ROLLBACK, SAVEPOINT, and transaction isolation, verify query and view results, troubleshoot MySQL errors, and review project requirements.
