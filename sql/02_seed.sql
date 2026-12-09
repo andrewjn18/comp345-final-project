@@ -39,3 +39,8 @@ INSERT INTO MaintenanceRequest (
     (1, 1001, 2, 'Laundry machine stops before the spin cycle.', '2026-10-05 08:15:00', 'Closed'),
     (2, 1001, 2, 'Laundry machine stops before the spin cycle.', '2026-10-19 17:40:00', 'Open'),
     (3, 1002, 1, 'Ant infestation around the window.', '2026-10-21 19:30:00', 'Open');
+
+INSERT INTO WorkOrder (work_order_id, request_id, opened_at, closed_at, status) VALUES
+    (1, 1, '2026-10-05 09:00:00', '2026-10-05 10:30:00', 'Closed'),
+    (2, 1, '2026-10-05 13:00:00', '2026-10-05 16:00:00', 'Closed'),
+    (3, 3, '2026-10-22 08:00:00', NULL, 'Open');

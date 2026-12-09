@@ -23,7 +23,7 @@ The rule labels below come from the scenario brief.
 | --- | --- | --- | --- |
 | BR-01 | Occupied beds cannot exceed a room's capacity on any night | Founders 245 is free September 30 and full October 1. A September 30 arrival can check out October 1. Extending the stay to October 2 would overbook the room. | A `CHECK` requires positive capacity. Both assignment triggers call `check_room_capacity`, which counts occupants on each night of the proposed stay. |
 | BR-02 | One active assignment per student | The October 1 move from Camino 242 to Founders 245 works because the first assignment ends when the second begins. | Both triggers check the student's dates across all rooms and terms. An edit excludes the assignment's original ID. |
-| BR-03 | Work orders must reference valid rooms | A maintenance work order cannot be created for a room that does not exist | Planned foreign keys connect WorkOrder to MaintenanceRequest and MaintenanceRequest to Room. |
+| BR-03 | Work orders must reference valid rooms | Work orders 1 and 2 both identify Camino 242 through request 1. | `WorkOrder.request_id` is a required foreign key to `MaintenanceRequest.request_id`. Each request's required `room_id` references `Room.room_id`. Storing the room on the request gives every job for that request the same room. |
 | BR-04 | Vendor insurance expiry dates | A vendor cannot be assigned to a repair if their insurance expired before the assignment date | A planned trigger checks the expiry date when assigning work. |
 
 ## 2. Conceptual model and ERD
@@ -86,7 +86,7 @@ ResidentAssistant and ResidenceHall: Resident assistants can have duties in diff
 
 ## 3. Functional dependencies and normalization
 
-The five implemented tables have the functional dependencies below. Under the documented business rules, every determinant of a nontrivial dependency is a superkey.
+The five housing tables have the functional dependencies below. Under the documented business rules, every determinant of a nontrivial dependency is a superkey.
 
 | Relation | Determinant | Attributes it determines |
 | --- | --- | --- |
@@ -118,7 +118,9 @@ Q01 counts assignments active on a chosen date in a chosen term. It uses a left 
 
 Q02 defines a repeated issue as two or more requests with the same issue description in the same room. It counts open and closed requests across all recorded dates. Each result shows the hall and room, the request count, and the first and latest report times. For Camino Hall 242 (room ID 1001), the closed October 5 laundry report and the open October 19 report count as two requests for the same problem.
 
-The average time to close and RA duty schedule reports still need definitions.
+Q06 measures the average time from opening to closing a work order in each hall. It averages the elapsed seconds for closed orders, then converts the result to hours. In the seed run, Camino Hall had two closed orders for request 1. Each counted once because each was a separate job with its own opening and closing times. The jobs took 90 and 180 minutes, giving an average of 135 minutes (2.25 hours). Founders Hall's only order was still open, so the hall had no completed job to report.
+
+The RA duty schedule report still needs a definition.
 
 Summarize three baseline/tuned query comparisons from `performance.md`. Justify
 each index by access pattern and selectivity; discuss storage and write costs.

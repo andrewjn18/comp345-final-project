@@ -72,3 +72,16 @@ CREATE TABLE MaintenanceRequest (
     FOREIGN KEY (room_id) REFERENCES Room(room_id),
     FOREIGN KEY (student_id) REFERENCES Student(student_id)
 );
+
+CREATE TABLE WorkOrder (
+    work_order_id INT AUTO_INCREMENT PRIMARY KEY,
+    request_id INT NOT NULL,
+    opened_at DATETIME NOT NULL,
+    closed_at DATETIME,
+    status VARCHAR(20) NOT NULL,
+    FOREIGN KEY (request_id) REFERENCES MaintenanceRequest(request_id),
+    CHECK (
+        (status = 'Closed' AND closed_at IS NOT NULL AND closed_at >= opened_at)
+        OR (status <> 'Closed' AND closed_at IS NULL)
+    )
+);

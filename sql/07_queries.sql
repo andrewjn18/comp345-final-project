@@ -2,7 +2,7 @@
 -- Scenario: Campus Housing & Maintenance.
 -- Report topics from the supplied brief:
 --   Q01: Occupancy by hall/term.
---   TODO: Average time to close.
+--   Q06: Average hours to close a work order by hall.
 --   TODO: RAs on duty schedule.
 --   Q02: Rooms with repeated issues.
 -- Your team defines each report and decides how the ten queries below cover
@@ -64,7 +64,22 @@ ORDER BY h.hall_name, r.room_number, i.issue_description;
 
 -- Q05 TODO: Common table expression (WITH) or another meaningful subquery.
 
--- Q06 TODO: Report producing grouped business KPIs.
+-- Q06: Show maintenance staff how long completed jobs took in each hall.
+-- The inner query returns one duration per work order, including separate jobs for the same request.
+WITH closed_work_orders AS (
+    SELECT w.work_order_id, h.hall_id, h.hall_name,
+           TIMESTAMPDIFF(SECOND, w.opened_at, w.closed_at) AS elapsed_seconds
+    FROM WorkOrder AS w
+    JOIN MaintenanceRequest AS m ON m.request_id = w.request_id
+    JOIN Room AS r ON r.room_id = m.room_id
+    JOIN ResidenceHall AS h ON h.hall_id = r.hall_id
+    WHERE w.status = 'Closed'
+)
+SELECT hall_name, COUNT(work_order_id) AS closed_order_count,
+       AVG(elapsed_seconds) / 3600 AS avg_hours_to_close
+FROM closed_work_orders
+GROUP BY hall_id, hall_name
+ORDER BY hall_name;
 
 -- Q07 TODO: Many-to-many relationship query through a bridge table.
 
