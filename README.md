@@ -174,7 +174,7 @@ and [login-path options](https://dev.mysql.com/doc/refman/8.4/en/option-file-opt
   expected-error handling, cleanup, and meaningful ACID/isolation demonstrations.
 - [ ] Verify setup and demonstrations can be rerun without leftover test data.
 - [ ] Finish the 3-6 page rationale and document exact commands/expected outputs.
-- [ ] Update the Assistance section with additional AI tools and prompts used.
+- [x] Update the Assistance section with additional AI tools and prompts used.
 
 
 ## Assistance
@@ -196,5 +196,8 @@ and [login-path options](https://dev.mysql.com/doc/refman/8.4/en/option-file-opt
 - **Team verification:** The team tested the database using MySQL, successfully loaded the schema and sample data, verified all 10 workload queries and 3 views, tested the stored procedures, and confirmed all 6 transaction test cases passed. Performance testing and execution plans are documented in docs/performance.md.
 
 - **Tool:** OpenAI ChatGPT.
-
-Use: Assisted with drafting and reviewing beginner-level SQL queries, stored procedures, transaction tests, and database documentation. Helped test COMMIT, ROLLBACK, SAVEPOINT, and transaction isolation, verify query and view results, troubleshoot MySQL errors, and review project requirements.
+- **Prompt 1:** "Can you explain how this SQL query works using the beginner-level syntax we've learned in class?"
+- **Prompt 2:** "Why am I getting this MySQL error, and how can I fix it?"
+- **Prompt 3:** "How can I test COMMIT, ROLLBACK, SAVEPOINT, and transaction isolation to verify that they're working?"
+- **Use:** SQL explanations, syntax suggestions, troubleshooting, assistance with portions of queries and transaction tests, interpreting database outputs, and reviewing documentation.
+- **Verification:** Tested SQL commands in MySQL, reviewed the results against expected outputs, and made adjustments during implementation.
