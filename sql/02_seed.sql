@@ -66,3 +66,10 @@ INSERT INTO WorkOrderVendor (work_order_id, vendor_id, assigned_date) VALUES
     (2, 2, '2026-10-05'),
     (3, 5, '2026-10-22'),
     (3, 3, '2026-10-22');
+
+INSERT INTO Billing (billing_id, assignment_id, amount, charge_date, status) VALUES
+    (1, 1, 2500.00, '2026-08-30', 'Paid'),
+    (2, 1, 150.00, '2026-09-15', 'Paid'),
+    (3, 2, 2500.00, '2026-10-01', 'Pending'),
+    (4, 3, 2500.00, '2026-08-30', 'Paid'),
+    (5, 3, 75.00, '2026-10-10', 'Pending');
