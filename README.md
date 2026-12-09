@@ -4,7 +4,7 @@
 
 - **Project title:** Campus Housing & Maintenance
 - **Scenario:** Campus Housing & Maintenance
-- **Purpose and scope:** TODO - define your team's scope using the brief below.
+- **Purpose and scope:** This database manages campus residence halls, rooms, students, housing assignments, resident assistants, maintenance requests, work orders, vendors, and billing. It tracks housing occupancy, prevents overlapping assignments, enforces room capacity limits, and checks vendor insurance dates. It also provides reports on occupancy, maintenance activity, RA schedules, and repeated maintenance issues.
 - **DBMS:** MySQL 8.4 for this starter
 - **Database name:** `comp345_final_project`
 
