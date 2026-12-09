@@ -104,3 +104,29 @@ CREATE TABLE RADuty (
     FOREIGN KEY (hall_id) REFERENCES ResidenceHall(hall_id),
     CHECK (duty_end > duty_start)
 );
+
+CREATE TABLE Vendor (
+    vendor_id INT AUTO_INCREMENT PRIMARY KEY,
+    vendor_name VARCHAR(100) NOT NULL,
+    contact_email VARCHAR(100) NOT NULL,
+    insurance_expiry_date DATE NOT NULL
+);
+
+CREATE TABLE WorkOrderVendor (
+    work_order_id INT NOT NULL,
+    vendor_id INT NOT NULL,
+    assigned_date DATE NOT NULL,
+    PRIMARY KEY (work_order_id, vendor_id),
+    FOREIGN KEY (work_order_id) REFERENCES WorkOrder(work_order_id),
+    FOREIGN KEY (vendor_id) REFERENCES Vendor(vendor_id)
+);
+
+CREATE TABLE Billing (
+    billing_id INT AUTO_INCREMENT PRIMARY KEY,
+    assignment_id INT NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    charge_date DATE NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    FOREIGN KEY (assignment_id) REFERENCES HousingAssignment(assignment_id),
+    CHECK (amount >= 0)
+);
