@@ -8,19 +8,19 @@
 - **DBMS:** MySQL
 - **Database name:** `comp345_final_project`
 
-## Scenario brief supplied by the team
+## Scenario overview
 
 Manage residence halls, rooms, students, assignments, RAs, maintenance requests,
 work orders, vendors, and billing.
 
-Business rules to define and implement:
+Implemented business rules:
 
 - Capacity limits.
 - Overlapping room assignments disallowed.
 - Work orders must reference valid rooms.
 - Vendor insurance expiry dates.
 
-Report topics to develop:
+Implemented reports:
 
 - Occupancy by hall/term.
 - Average time to close.
