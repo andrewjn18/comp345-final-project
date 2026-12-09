@@ -70,9 +70,9 @@ and repeated maintenance issues.
     └── README.md
 ```
 
-The current ERD export and the cardinalities for the implemented tables are in
-[the design rationale](docs/design_rationale.md). The final deliverable includes
-a 3–6 page PDF. The current seed data uses SQL INSERTs.
+The ERD, relationships, and design decisions are documented in
+[the design rationale](docs/design_rationale.md).
+Sample data is inserted through `sql/02_seed.sql`.
 
 ## Setup and run
 
@@ -120,7 +120,7 @@ Q01 returns these Fall 2026 totals for October 1.
 | Founders Hall | 21 | 11 | 10 |
 
 Q04 returns the two students who reported maintenance issues, Bubba Carter (1) and Ralph Frank (2).
-Q07 shows Bubba at Camino at 7:59 p.m. on October 15 and Ralph at 8:00 p.m.
+Q07 returns Ralph Frank on duty at Camino Hall at 8:00 p.m. on October 15.
 Q09 returns open requests 2 and 3 in reporting-date order. Transaction Case 04 checks that Founders 245 rejects a stay extending into its booked night and that the rejected assignment was never saved.
 
 In the measured runs, Q09 eliminated a sort and Q01 used a covering index for its 22 room lookups. Q07 used the shift-time index, with overlapping baseline and tuned timings on three shifts. [Measurements and execution plans](docs/performance.md)
@@ -176,19 +176,6 @@ and [login-path options](https://dev.mysql.com/doc/refman/8.4/en/option-file-opt
 - [ ] Finish the 3-6 page rationale and document exact commands/expected outputs.
 - [ ] Update the Assistance section with additional AI tools and prompts used.
 
-## Upload to GitHub
-
-Create one private repository for the team. Upload the contents of this folder
-using **Add file > Upload files**, then commit the changes. Upload the extracted
-files and folders, not the ZIP archive. `README.md`, `docs`, `sql`, `scripts`, and
-`data` should appear at the repository's top level.
-
-Include `.gitignore` and `.gitattributes`; Finder shows hidden files with
-Command-Shift-period. If you already created a README on GitHub, replace it with
-this one. Add teammates through **Settings > Collaborators**. Provide the grader
-access if submitting a private repository link.
-
-The repository stores your source files; run the database locally with MySQL.
 
 ## Assistance
 
