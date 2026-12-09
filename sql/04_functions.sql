@@ -3,7 +3,7 @@
 -- TODO: Choose which housing or maintenance operations belong in stored logic.
 -- Your team defines their behavior, parameters, validation, and implementation.
 -- R1: Check that one bed is available on every night of a proposed assignment.
--- TODO R2: Name, parameters, use case, validation, result, and error behavior.
+-- R2: Close a work order and validate its completion date.
 -- Use DROP PROCEDURE/FUNCTION IF EXISTS before creation when rerunning alone.
 -- Use DELIMITER around compound bodies and restore DELIMITER ; at the end.
 -- Keep transaction ownership clear between a procedure and its caller.
@@ -57,4 +57,38 @@ BEGIN
         SET v_night = v_night + INTERVAL 1 DAY;
     END WHILE;
 END//
+DELIMITER ;
+
+-- Procedure 2: Close a completed work order
+DROP PROCEDURE IF EXISTS close_work_order;
+
+DELIMITER //
+
+CREATE PROCEDURE close_work_order (
+    IN p_work_order_id INT,
+    IN p_closed_at DATETIME
+)
+BEGIN
+    DECLARE v_opened_at DATETIME;
+
+    SELECT opened_at INTO v_opened_at
+    FROM WorkOrder
+    WHERE work_order_id = p_work_order_id;
+
+    IF v_opened_at IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Work order does not exist';
+    END IF;
+
+    IF p_closed_at IS NULL OR p_closed_at < v_opened_at THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Invalid closing date';
+    END IF;
+
+    UPDATE WorkOrder
+    SET status = 'Closed',
+        closed_at = p_closed_at
+    WHERE work_order_id = p_work_order_id;
+END//
+
 DELIMITER ;
