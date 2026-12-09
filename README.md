@@ -95,11 +95,11 @@ chmod +x scripts/load.sh scripts/explain.sh
 # Rebuild the local project database. Enter your MySQL password when prompted.
 ./scripts/load.sh
 
-# Run the workload and transaction demonstrations after implementing them.
+# Run the workload and transaction demonstrations.
 mysql -h 127.0.0.1 -P 3306 -u root -p comp345_final_project < sql/07_queries.sql
 mysql -h 127.0.0.1 -P 3306 -u root -p comp345_final_project < sql/08_transactions.sql
 
-# Run the performance template after filling in sql/09_explain.sql.
+# Compare baseline and tuned plans for Q09, Q01, and Q07 on the loaded database.
 ./scripts/explain.sh
 ```
 
@@ -108,10 +108,21 @@ existing data. The default is `comp345_final_project`; use a dedicated project
 database. Each load runs files `01_schema.sql` through `06_indexes.sql` in order.
 The scripts stop on SQL errors and can be invoked from another working directory.
 
-With the supplied seed data, the October 1 occupancy report shows one occupied
-bed in Camino and one in Founders. Transaction Case 04 checks the capacity error
-and the absence of a rejected assignment before rolling back its test data.
-The views, tuning indexes, and performance measurements are still placeholders.
+### Rehearsal results
+
+The seed contains 133 rows, including 50 students, 22 rooms, and 33 housing assignments.
+Q01 returns these Fall 2026 totals for October 1.
+
+| Hall | Total beds | Occupied | Available |
+| --- | ---: | ---: | ---: |
+| Camino Hall | 22 | 21 | 1 |
+| Founders Hall | 21 | 11 | 10 |
+
+Q04 returns the two students who reported maintenance issues, Bubba Carter (1) and Ralph Frank (2).
+Q07 shows Bubba at Camino at 7:59 p.m. on October 15 and Ralph at 8:00 p.m.
+Q09 returns open requests 2 and 3 in reporting-date order. Transaction Case 04 checks that Founders 245 rejects a stay extending into its booked night and that the rejected assignment was never saved.
+
+In the measured runs, Q09 eliminated a sort and Q01 used a covering index for its 22 room lookups. Q07 used the shift-time index, with overlapping baseline and tuned timings on three shifts. [Measurements and execution plans](docs/performance.md)
 
 ### Connection settings
 
@@ -157,7 +168,7 @@ and [login-path options](https://dev.mysql.com/doc/refman/8.4/en/option-file-opt
 - [ ] Implement at least 3 views, including a security or reporting view.
 - [ ] Implement at least 2 stored procedures/functions and at least 2 triggers.
 - [ ] Implement at least 10 workload queries covering the required SQL features.
-- [ ] Compare baseline and tuned performance for 3 key queries; justify indexes.
+- [x] Compare baseline and tuned performance for three key queries and justify the indexes.
 - [ ] Implement at least 5 transaction test cases with explicit PASS/FAIL output,
   expected-error handling, cleanup, and meaningful ACID/isolation demonstrations.
 - [ ] Verify setup and demonstrations can be rerun without leftover test data.
@@ -193,5 +204,6 @@ The repository stores your source files; run the database locally with MySQL.
 - **Scope clarification:** "Please ensure you are not completing anything on our behalf."
 - **Follow-up use:** Scenario-specific headings and TODO prompts only. The team
   remains responsible for all project design and implementation work.
+- For the later rehearsal and tuning request, Codex corrected the Q04 student ID, implemented the Q09, Q01, and Q07 index comparisons, and measured their execution plans on the project seed.
 - **Team verification:** TODO. Review generated files, implement the project,
   and verify all results before submission. Keep recording later tools/prompts.

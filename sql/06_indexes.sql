@@ -1,14 +1,13 @@
--- 06_indexes.sql: optional workload-driven tuning indexes.
--- Scenario: Campus Housing & Maintenance.
--- TODO: Choose index candidates after writing your housing/maintenance schema
--- and workload queries. Column selections and index definitions remain TODO.
--- TODO: For each index, name the query/use case, columns/order, and expected gain.
--- TODO: Explain selectivity, storage cost, and insert/update/delete overhead.
--- Primary/unique keys and foreign keys may already supply indexes; inspect those
--- before adding duplicates. Keep required key/constraint indexes in the schema.
--- The load script rebuilds the database before this file, so normal CREATE INDEX
--- statements can be used here without accumulating indexes between full loads.
--- Use MySQL-compatible syntax; do not copy PostgreSQL partial-index syntax.
--- Compare three queries before/after tuning in 09_explain.sql and docs/performance.md.
+-- Q09 filters by status and then scans a reporting interval in time order.
+CREATE INDEX idx_request_status_reported
+    ON MaintenanceRequest (status, reported_at);
 
-SELECT 'TODO: add justified tuning indexes in 06_indexes.sql.' AS starter_status;
+-- Q01 probes assignments by room and term. Both stay dates are in the index.
+-- Its leading column also supports the room foreign key throughout this ALTER.
+ALTER TABLE HousingAssignment
+    DROP INDEX room_id,
+    ADD INDEX idx_assignment_room_term_dates (room_id, term_id, move_in_date, move_out_date);
+
+-- Q07 can skip shifts starting after the snapshot and check the end time.
+CREATE INDEX idx_duty_start_end
+    ON RADuty (duty_start, duty_end);

@@ -145,20 +145,17 @@ We used INT for IDs, VARCHAR for names and descriptions, DATE and DATETIME for d
 
 ## 5. Implementation, workload, and performance
 
-Describe the data-generation approach, row counts, referential loading order,
-views, procedures/functions, triggers, and representative workload queries.
-Explain the purpose of the security or reporting view.
+The seed inserts 133 rows across 12 tables. It loads students, halls, and rooms before the assignments and shifts that reference them. The 33 housing assignments cover 32 students because Bubba Carter has two successive stays. The `HousingOccupancy` view reports occupancy for the current date. Q01 uses a fixed term and date so the demo can be repeated.
 
-Q01 counts assignments active on a chosen date in a chosen term. It uses a left join to keep empty rooms in the result. Counting assignment IDs gives those rooms zero occupants. Grouping by room before summing by hall counts each room's capacity once. On October 1, 2026, the seed data gives Camino one occupied bed out of two and Founders one out of one.
+Q01 counts assignments active on a chosen date in a chosen term. It uses a left join to keep empty rooms in the result. Counting assignment IDs gives those rooms zero occupants. Grouping by room before summing by hall counts each room's capacity once. On October 1, 2026, Camino Hall had 21 of 22 beds occupied and one available. Founders Hall had 11 of 21 occupied and ten available.
 
 Q02 defines a repeated issue as two or more requests with the same issue description in the same room. It counts open and closed requests across all recorded dates. Each result shows the hall and room, the request count, and the first and latest report times. For Camino Hall 242 (room ID 1001), the closed October 5 laundry report and the open October 19 report count as two requests for the same problem.
 
 Q06 measures the average time from opening to closing a work order in each hall. It averages the elapsed seconds for closed orders, then converts the result to hours. In the seed run, Camino Hall had two closed orders for request 1. Each counted once because each was a separate job with its own opening and closing times. The jobs took 90 and 180 minutes, giving an average of 135 minutes (2.25 hours). Founders Hall's only order was still open, so the hall had no completed job to report.
 
-Q07 lists the hall, RA name, and shift start and end times for each RA on duty at the chosen time. A shift includes its start time and excludes its end time. On October 15, 2026, Camino Hall returned exactly one row at each check. Bubba C. (student 1) was on duty at 7:59 p.m., and Ralph F. (student 2) took over at 8:00 p.m. At 8:00 p.m. the following evening, the report showed Bubba C. at Founders Hall.
+Q07 lists the hall, RA name, and shift start and end times for each RA on duty at the chosen time. A shift includes its start time and excludes its end time. On October 15, 2026, Camino Hall returned exactly one row at each check. Bubba Carter (student 1) was on duty at 7:59 p.m., and Ralph Frank (student 2) took over at 8:00 p.m. At 8:00 p.m. the following evening, the report showed Bubba Carter at Founders Hall.
 
-Summarize three baseline/tuned query comparisons from `performance.md`. Justify
-each index by access pattern and selectivity; discuss storage and write costs.
+Across five measured MySQL runs, Q09's median fell from 0.0138 to 0.0107 ms. The status and reporting-time index returned the two open October requests in date order and removed a sort. Q01's median fell from 0.0840 to 0.0675 ms. Its wider room index covered the term, dates, and assignment ID used in each of 22 lookups. Q07 used the shift-time index to skip a future shift, but its baseline and tuned timing ranges overlapped on three shifts (medians of 0.0102 and 0.00979 ms). The request and shift indexes add entries to maintain on writes. The covering index uses more space per assignment and must be maintained when a student's dates change. [Measured plans and index trade-offs](performance.md)
 
 ## 6. Integrity, reliability, and limitations
 

@@ -72,8 +72,8 @@ JOIN ResidenceHall AS h ON h.hall_id = r.hall_id
 ORDER BY h.hall_name, r.room_number, request_rank;
 
 -- Q04 Show students who have submitted at least one maintenance request.
--- EXISTS checks whether each student hs a related maintenance request.
-SELECT s.students_id, s.first_name, s.last_name, s.email
+-- EXISTS checks whether each student has a related maintenance request.
+SELECT s.student_id, s.first_name, s.last_name, s.email
 FROM Student AS s
 WHERE EXISTS (
     SELECT 1
