@@ -316,7 +316,6 @@ DELIMITER ;
 CALL test_savepoint_rollback();
 DROP PROCEDURE test_savepoint_rollback;
 
--- CASE 06 TODO: Isolation behavior using two independent, coordinated sessions.
--- A single sequential connection cannot prove concurrent visibility/isolation.
--- Add an automated helper under scripts/ when designing this test; document and
--- integrate it so the final demonstration requires no manual session switching.
+-- CASE 06: Test transaction isolation using two independent MySQL sessions.
+-- The automated helper in scripts/test_isolation.py demonstrates REPEATABLE READ.
+-- Session A should not see Session B's new student until Session A commits.
