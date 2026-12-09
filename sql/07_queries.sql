@@ -82,7 +82,20 @@ WHERE EXISTS (
 )
 ORDER BY s.student_id;
 
--- Q05 TODO: Common table expression (WITH) or another meaningful subquery.
+-- Q05 Show the number of housing assignments in each residence hall.
+-- The CTE counts assignments for Fall 2026
+WITH hall_assignments AS (
+    SELECT h.hall_name, COUNT(a.assignment_id) AS assignment_count
+    FROM ResidenceHall AS h
+    JOIN Room AS r ON r.hall_id = h.hall_id
+    JOIN HousingAssignment AS a ON a.room_id = r.room_id
+    JOIN Term AS t ON t.term_id = a.term_id
+    WHERE t.term_name = 'Fall 2026'
+    GROUP BY h.hall_name
+)
+SELECT hall_name, assignment_count
+FROM hall_assignments
+ORDER BY hall_name;
 
 -- Q06: Show maintenance staff how long completed jobs took in each hall.
 -- The inner query returns one duration per work order, including separate jobs for the same request.
