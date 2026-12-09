@@ -48,3 +48,47 @@ JOIN ResidenceHall
   ON Room.hall_id = ResidenceHall.hall_id
 JOIN Student
   ON MaintenanceRequest.student_id = Student.student_id;
+
+--View 3: Vendor work order assignments
+CREATE OR REPLACE VIEW VendorWorkOrders AS
+SELECT
+  WorkOrder.work_order_id,
+  Vendor.vendor_name,
+  MaintenanceRequest.issue_description,
+  WorkOrderVendor.assigned_date,
+  WorkOrder.status
+FROM WorkOrderVendor
+JOIN WorkOrder
+  ON WorkOrderVendor.work_order_id = WorkOrder.work_order_id
+JOIN Vendor
+  ON WorkOrderVendor.vendor_id = Vendor.vendor_id
+JOIN MaintenanceRequest
+  ON WorkOrder.request_id = MaintenanceRequest.resquest_id;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
