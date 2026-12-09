@@ -110,3 +110,40 @@ BEGIN
     END IF;
 END//
 DELIMITER ;
+
+DROP TRIGGER IF EXISTS room_capacity_before_update;
+
+DELIMITER //
+CREATE TRIGGER room_capacity_before_update
+BEFORE UPDATE ON Room
+FOR EACH ROW
+BEGIN
+    DECLARE v_peak_occupancy BIGINT;
+
+    IF NEW.capacity > 0 AND NEW.capacity < OLD.capacity THEN
+        WITH arrival_dates AS (
+            SELECT DISTINCT move_in_date
+            FROM HousingAssignment
+            WHERE room_id = OLD.room_id
+            FOR SHARE
+        ),
+        occupancy_by_date AS (
+            SELECT d.move_in_date, COUNT(*) AS occupied_beds
+            FROM arrival_dates AS d
+            JOIN HousingAssignment AS a
+                ON a.room_id = OLD.room_id
+               AND a.move_in_date <= d.move_in_date
+               AND d.move_in_date < a.move_out_date
+            GROUP BY d.move_in_date
+            FOR SHARE OF a
+        )
+        SELECT COALESCE(MAX(occupied_beds), 0) INTO v_peak_occupancy
+        FROM occupancy_by_date;
+
+        IF v_peak_occupancy > NEW.capacity THEN
+            SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Room capacity cannot be reduced below peak occupancy';
+        END IF;
+    END IF;
+END//
+DELIMITER ;
