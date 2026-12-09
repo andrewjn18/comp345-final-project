@@ -40,10 +40,9 @@ erDiagram
     Term ||..o{ HousingAssignment : includes
 ```
 
-Explain the 8-12 core entities, their attributes, and the chosen identifiers.
-Document at least 3 many-to-one and 2 many-to-many relationships, including
-cardinality, optionality, and the bridge tables that resolve M:N relationships.
-Discuss weak entities if the model uses them.
+### Core Entities, Attributes, and Identifiers
+
+The database contains 12 tables representing campus housing and maintenance operations. The following table identifies each entity, its purpose, candidate keys, and important attributes.
 
 | Entity | Meaning | Declared or planned candidate keys | Important attributes |
 | --- | --- | --- | --- |
@@ -59,6 +58,10 @@ Discuss weak entities if the model uses them.
 | Vendor | Stores information about outside maintenance companies | vendor_id | vendor_id, vendor_name, contact_email, insurance_expiry_date |
 | WorkOrderVendor | Records vendors assigned to work orders | (work_order_id, vendor_id) | work_order_id, vendor_id, assigned_date |
 | Billing | Records housing charges associated with student assignments | billing_id | billing_id, assignment_id, amount, charge_date, status |
+
+### Relationships, Cardinality, and Optionality
+
+The following relationships show how the tables are connected, including their cardinality, optional participation, and bridge tables where applicable.
 
 | Relationship | Cardinality | Optionality | Bridge table, if applicable |
 | --- | --- | --- | --- |
@@ -76,7 +79,7 @@ Discuss weak entities if the model uses them.
 | Vendor -> WorkOrderVendor | 1:N | A vendor can be assigned to zero or many work orders; each assignment references one vendor | WorkOrderVendor |
 | HousingAssignment -> Billing | 1:N | A housing assignment can have zero or many charges; each charge belongs to one assignment | None |
 
-Many to Many Relationships:
+### Many-to-Many Relationships and Bridge Tables
 
 Student and Room: A student can live in different rooms over time, and a room can house multiple students. The HousingAssignment table connects students and rooms while storing assignment date and terms.
 
@@ -122,9 +125,9 @@ Overall, separating the tables helps prevent duplicate information while keeping
 
 ## 4. Mapping to the relational schema
 
-Map ERD entities and relationships to tables, columns, keys, data types, and
-constraints. Explain nullability, uniqueness, CHECK rules, and ON DELETE/UPDATE
-choices. Explain which rules require stored logic instead of simple constraints.
+### Relational Mapping and Database Constraints
+
+The following table shows how the conceptual model was mapped into relational tables, including primary keys, foreign keys, and other constraints.
 
 | Table | Primary key | Foreign keys | Other constraints |
 | --- | --- | --- | --- |
@@ -161,9 +164,10 @@ Across five measured MySQL runs, Q09's median fell from 0.0138 to 0.0107 ms. The
 
 Both assignment triggers use `FOR UPDATE` to lock the student and then the room. The room lock serializes bookings for the same room, and the nightly `FOR SHARE` read sees a booking that committed while it waited. In Case 04, the test reads the error message because both capacity and overlap violations use SQLSTATE `45000`. It verifies zero rows for the test student before rollback, when it can still detect a mistakenly accepted insert.
 
-Explain expected-error handling, COMMIT/ROLLBACK behavior, savepoints, and the
-transaction cases in `../sql/08_transactions.sql`. Describe how isolation is
-demonstrated with independent sessions and how test data is cleaned up.
+### Transaction Testing
 
-Document limitations and confirm the README's setup and run commands work on a
-clean machine. Record observed results instead of treating TODO output as a pass.
+We tested six transaction cases covering COMMIT, ROLLBACK, constraint violations, room capacity, SAVEPOINT, and transaction isolation. Cases 01-05 are included in `sql/08_transactions.sql`, while Case 06 uses `scripts/test_isolation` to demonstrate REPEATABLE READ with two MySQL connections. All six tests passed, and temporary test data was removed.
+
+### Limitations and Reproducibility
+
+The database was successfully rebuilt and tested using MySQL. All 10 queries and three views executed successfully. The system records billing information but does not process payments. Since the sample database contains only 133 rows, performance results may differ with larger datasets.
