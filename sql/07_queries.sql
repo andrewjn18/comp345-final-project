@@ -71,7 +71,16 @@ JOIN Room AS r ON r.room_id = m.room_id
 JOIN ResidenceHall AS h ON h.hall_id = r.hall_id
 ORDER BY h.hall_name, r.room_number, request_rank;
 
--- Q04 TODO: Correlated subquery or EXISTS.
+-- Q04 Show students who have submitted at least one maintenance request.
+-- EXISTS checks whether each student hs a related maintenance request.
+SELECT s.students_id, s.first_name, s.last_name, s.email
+FROM Student AS s
+WHERE EXISTS (
+    SELECT 1
+    FROM MaintenanceRequest AS m
+    WHERE m.student_id = s.student_id
+)
+ORDER BY s.student_id;
 
 -- Q05 TODO: Common table expression (WITH) or another meaningful subquery.
 
