@@ -128,7 +128,13 @@ CROSS JOIN report_time AS t
 WHERE d.duty_start <= t.as_of_time AND t.as_of_time < d.duty_end
 ORDER BY h.hall_name, d.duty_start, d.duty_id;
 
--- Q08 TODO: Missing-related-data report using LEFT JOIN or NOT EXISTS.
+-- Q08: Help housing staff identify students without housing assignments.
+-- LEFT JOIN keeps students who have no matching assignment.
+SELECT s.student_id, s.first_name, s.last_name, s.email
+FROM Student AS s
+LEFT JOIN HousingAssignment AS a ON a.student_id = s.student_id
+WHERE a.assignment_id IS NULL
+ORDER BY s.student_id;
 
 -- Q09 TODO: Date/range/status-based application lookup.
 
