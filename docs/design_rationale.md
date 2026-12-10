@@ -30,7 +30,7 @@ The rule labels below come from the scenario brief.
 
 ![Campus Housing & Maintenance ER Diagram](erd.png)
 
-The MySQL Workbench EER diagram shows all 12 tables, their primary and foreign keys, and the relationships between them. The cardinality and participation symbols reflect the implemented database. For example, a residence hall can have zero or many rooms, but each room must belong to one residence hall.
+The [MySQL Workbench EER diagram](https://github.com/andrewjn18/comp345-final-project/blob/main/docs/erd.png) shows all 12 tables, their primary and foreign keys, and the relationships between them. The cardinality and participation symbols reflect the implemented database. For example, a residence hall can have zero or many rooms, but each room must belong to one residence hall.
 
 ```mermaid
 erDiagram
