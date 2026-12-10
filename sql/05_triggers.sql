@@ -1,12 +1,6 @@
--- 05_triggers.sql: at least two triggers for rules beyond simple constraints.
--- Scenario: Campus Housing & Maintenance.
--- TODO: Review the capacity, assignment-overlap, valid-room, and vendor-insurance
--- requirements. Decide which rules need triggers and which use other constraints.
--- T1 and T2: Check nightly room capacity and student overlap on inserts and edits.
--- Handle UPDATE as well as INSERT where either can violate the business rule.
--- Prefer declarative CHECK/FK/UNIQUE constraints where they express the rule.
--- Use DROP TRIGGER IF EXISTS, DELIMITER blocks as needed, and restore DELIMITER ;.
--- Add success and rejection examples to 08_transactions.sql.
+-- 05_triggers.sql: Campus Housing & Maintenance
+-- Triggers enforce housing assignment rules, vendor insurance validity,
+-- and room capacity limits when existing room capacities are updated.
 
 DROP TRIGGER IF EXISTS housing_assignment_no_overlap_insert;
 
