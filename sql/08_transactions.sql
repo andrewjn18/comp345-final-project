@@ -1,9 +1,7 @@
 -- 08_transactions.sql: transaction, integrity, and reliability demonstrations.
 -- Scenario: Campus Housing & Maintenance.
--- TODO: Adapt the test placeholders to your team's housing and maintenance rules,
 -- including capacity, assignment overlap, valid rooms, and vendor insurance.
 -- Define the exact inputs and expected outcomes yourselves before writing tests.
--- TODO: Implement >= 5 representative cases with explicit PASS/FAIL output.
 -- Document expected and actual outcomes for each case. A heading is not a test.
 -- Catch expected violations inside stored test routines/handlers so mysql can
 -- finish the file without --force. Distinguish the expected SQLSTATE/error from
