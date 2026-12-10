@@ -9,7 +9,7 @@ usage() {
 Usage: ./scripts/explain.sh [--dry-run | --help]
 
 Runs sql/09_explain.sql against DB_NAME (default: comp345_final_project).
-The starter contains TODO messages, not measured performance results.
+Measured performance results and execution plans are documented in docs/performance.md.
 Implement three baseline/tuned query comparisons before using it as evidence.
 Use --dry-run to print the template without connecting to MySQL.
 USAGE
