@@ -1,6 +1,5 @@
 -- 04_functions.sql: at least two stored procedures/functions for business logic.
 -- Scenario: Campus Housing & Maintenance.
--- TODO: Choose which housing or maintenance operations belong in stored logic.
 -- Your team defines their behavior, parameters, validation, and implementation.
 -- R1: Check that one bed is available on every night of a proposed assignment.
 -- R2: Close a work order and validate its completion date.
