@@ -30,7 +30,7 @@ The rule labels below come from the scenario brief.
 
 ![Campus Housing & Maintenance ER Diagram](erd.png)
 
-The Workbench export shows the full planned model. Its many-side marks for the four relationships below show a minimum of one child. The implemented housing schema allows zero children. For example, a hall can be entered before its first room, and an empty room can appear in the occupancy report. These are the cardinalities to use when the model is next exported.
+The MySQL Workbench EER diagram shows all 12 tables, their primary and foreign keys, and the relationships between them. The cardinality and participation symbols reflect the implemented database. For example, a residence hall can have zero or many rooms, but each room must belong to one residence hall.
 
 ```mermaid
 erDiagram
