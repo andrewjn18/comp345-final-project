@@ -57,4 +57,4 @@ fi
 printf 'Resetting project database %s and loading SQL files 01-06.\n' "$DB_NAME"
 # One connection means one password prompt; --skip-force stops on SQL errors.
 emit_sql | mysql_project
-printf 'Starter load finished. Replace TODO SQL before treating this as a completed project.\n'
+printf 'Project database loaded successfully.\n'
