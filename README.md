@@ -183,16 +183,23 @@ and [login-path options](https://dev.mysql.com/doc/refman/8.4/en/option-file-opt
 - **Prompt 1:** "How can I make a GitHub repository for this project?"
 - **Prompt 2:** "Can you create the folder structure and starter files for this
   project, so I can upload them to GitHub?"
-- **Use:** Repository organization, starter SQL comments, setup scripts,
-  documentation outlines, and GitHub upload guidance based on the supplied
-  COMP 345 final-project instructions.
+- **Use:** I used Codex to help me organize the repository, prepare starter SQL
+  comments and help setup scripts, outline documentation, and work through GitHub
+  setup based on the supplied COMP 345 final-project instructions.
 - **Follow-up prompt:** "For this project, I am doing the following, if it
   helps to make the placeholders a little more specific:"
   followed by the Campus Housing & Maintenance brief reproduced above.
-- **Scope clarification:** "Please ensure you are not completing anything on our behalf."
-- **Follow-up use:** Scenario-specific headings and TODO prompts only. The team
-  remains responsible for all project design and implementation work.
-- For the later rehearsal and tuning request, Codex corrected the Q04 student ID, implemented the Q09, Q01, and Q07 index comparisons, and measured their execution plans on the project seed.
+- **Initial scope clarification:** "Please ensure you are not completing anything on our behalf."
+- **Follow-up use:** As the project developed, I worked with Codex to help me
+  review implementation issues, rehearse demonstrations, compare index performance,
+  and improve documentation. This collaboration included explanations and suggested
+  edits to code and documentation. The team remains responsible for reviewing,
+  understanding, and verifying the final work.
+- **Rehearsal and tuning:** Codex helped me check query results and compare index
+  choices by correcting the Q04 student ID, helping me implement the Q09, Q01, and Q07
+  index comparisons, and measuring their execution plans on the project seed.
+- **Documentation:** I also used Codex to review documentation and update the
+  README checklist to reflect completed requirements.
 - **Team verification:** The team tested the database using MySQL, successfully loaded the schema and sample data, verified all 10 workload queries and 3 views, tested the stored procedures, and confirmed all 6 transaction test cases passed. Performance testing and execution plans are documented in docs/performance.md.
 
 - **Tool:** OpenAI ChatGPT.
